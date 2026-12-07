@@ -2101,12 +2101,13 @@ function stats(){
     for(const e of errs){
       st.errs.push({...e,g});st.total+=e.d;
       st.catLoss[e.cat]=(st.catLoss[e.cat]||0)+e.d;st.catN[e.cat]=(st.catN[e.cat]||0)+1;
-      st.phase[e.ph]=(st.phase[e.ph]||0)+e.d;
+      st.phase[e.ph]=(st.phase[e.ph]||0)+1;
       if(e.t!=null){st.errT++;if(e.t<5)st.fastErr++}
       if(e.left!=null&&e.left<60)st.lowClkErr++;
     }
   }
-  st.cats=Object.keys(st.catLoss).sort((a,b)=>st.catLoss[b]-st.catLoss[a]);
+  st.cats=Object.keys(st.catN).sort((a,b)=>st.catN[b]-st.catN[a]||st.catLoss[b]-st.catLoss[a]);
+  st.W=G.filter(g=>g.score===1).length;st.D=G.filter(g=>g.score===.5).length;st.L=G.filter(g=>g.score===0).length;
   return st;
 }
 function ratingSeries(){return Object.values(S.games).sort((a,b)=>a.end-b.end).map(g=>({t:g.end,r:g.rating}))}
@@ -2135,7 +2136,7 @@ function renderDiag(){
   }
   const st=stats();
   if(!st.n){el.innerHTML=`<div class="card lead"><h2>Analyse läuft</h2><p class="mute">Die erste Partie wird gerade ausgewertet. Pro Partie dauert das etwa zehn Sekunden, die Ergebnisse erscheinen nach und nach.</p></div>`;return}
-  const top=st.cats[0], share=st.total?st.catLoss[top]/st.total:0;
+  const top=st.cats[0], nE=st.errs.length;
   const avgB=(st.b/st.n).toFixed(1), avgM=(st.m/st.n).toFixed(1);
   const fastShareMoves=st.moves?st.fastMoves/st.moves:0, fastShareErr=st.errT?st.fastErr/st.errT:0;
   const lossOrder=Object.entries(st.lossBy).sort((a,b)=>b[1]-a[1]);
@@ -2143,30 +2144,31 @@ function renderDiag(){
   const insights=[];
   if(st.errT>=5){
     const hasty=fastShareErr>fastShareMoves*1.3&&fastShareErr>=0.2;
-    insights.push(`<div class="note ${hasty?'bad':''}"><h3>Tempo</h3>${pct(fastShareErr)} deiner groben Fehler hast du in weniger als fünf Sekunden gezogen, insgesamt ziehst du ${pct(fastShareMoves)} deiner Züge so schnell. ${hasty?'Die schnellen Züge sind also überdurchschnittlich oft die teuren. Bei dir hilft langsamer spielen wahrscheinlich mehr als neue Taktikmuster.':'Die Fehler entstehen also nicht vor allem durch Hektik, sondern auch bei Zügen, über die du nachgedacht hast.'}</div>`);
+    insights.push(`<div class="note ${hasty?'bad':''}"><h3>Tempo</h3>${pct(fastShareErr)} deiner Patzer und Fehler hast du in weniger als fünf Sekunden gezogen, insgesamt ziehst du ${pct(fastShareMoves)} deiner Züge so schnell. ${hasty?'Die schnellen Züge sind also überdurchschnittlich oft die teuren. Bei dir hilft langsamer spielen wahrscheinlich mehr als neue Taktikmuster.':'Die Fehler entstehen also nicht vor allem durch Hektik, sondern auch bei Zügen, über die du nachgedacht hast.'}</div>`);
   }
   if(st.thrown)insights.push(`<div class="note warn"><h3>Gewinnstellungen</h3>In ${st.thrown} von ${st.n} Partien standest du mindestens drei Bauern besser und hast trotzdem nicht gewonnen.</div>`);
   const ev20=st.ev20/st.n;
-  insights.push(`<div class="note"><h3>Eröffnung</h3>Nach zehn Zügen stehst du im Schnitt ${ev20>=0?'+':''}${(ev20/100).toFixed(1)}. ${Math.abs(ev20)<80?'Das ist ausgeglichen, Eröffnungstheorie ist für dich gerade keine Baustelle.':ev20<0?'Hier geht schon früh etwas verloren, ein Blick auf deine Eröffnungen lohnt sich.':'Du kommst gut aus der Eröffnung.'}</div>`);
-  if(st.timeouts||st.lowClkErr)insights.push(`<div class="note"><h3>Uhr</h3>${st.timeouts===1?'Eine Partie':st.timeouts+' Partien'} hast du auf Zeit verloren, ${st.lowClkErr===1?'ein grober Fehler passierte':st.lowClkErr+' grobe Fehler passierten'} mit weniger als einer Minute auf der Uhr.</div>`);
+  insights.push(`<div class="note"><h3>Eröffnung</h3>Nach zehn Zügen stehst du laut Engine im Schnitt ${Math.abs(ev20)<10?'genau ausgeglichen':`${Math.abs(ev20/100).toFixed(1).replace('.',',')} Bauern ${ev20>0?'besser':'schlechter'}`}. ${Math.abs(ev20)<80?'Das ist ausgeglichen, Eröffnungstheorie ist für dich gerade keine Baustelle.':ev20<0?'Hier geht schon früh etwas verloren, ein Blick auf deine Eröffnungen lohnt sich.':'Du kommst gut aus der Eröffnung.'}</div>`);
+  if(st.timeouts||st.lowClkErr)insights.push(`<div class="note"><h3>Uhr</h3>${st.timeouts===1?'Eine Partie':st.timeouts+' Partien'} hast du auf Zeit verloren, ${st.lowClkErr===1?'ein Patzer oder Fehler passierte':st.lowClkErr+' Patzer und Fehler passierten'} mit weniger als einer Minute auf der Uhr.</div>`);
   el.innerHTML=`<div class="grid">
    <div class="card lead">
      <span class="mute">Auswertung deiner letzten ${st.n} Rapid-Partien</span>
      <h2 style="font-size:24px;margin-top:4px">${top?`Dein größtes Leck heißt „${esc(CAT[top].n)}“`:'Kaum grobe Fehler gefunden'}</h2>
-     ${top?`<p>${esc(CAT[top].d)} Darauf entfallen ${pct(share)} aller Punkte, die du in diesen Partien verschenkt hast. Das Training zeigt dir solche Stellungen deshalb zuerst.</p>`:''}
+     ${top?`<p>${esc(CAT[top].d)} Das war bei ${st.catN[top]} von ${nE} Patzern und Fehlern so, keine andere Fehlerart kommt bei dir so oft vor. Das Training zeigt dir solche Stellungen deshalb zuerst.</p>`:''}
      <div class="kpis">
-       <div class="kpi"><b>${avgB}</b><span>grobe Patzer pro Partie</span></div>
-       <div class="kpi"><b>${avgM}</b><span>Fehler pro Partie</span></div>
-       <div class="kpi"><b>${pct(st.score/st.n)}</b><span>Punkte geholt</span></div>
+       <div class="kpi"><b>${avgB.replace('.',',')}</b><span>Patzer pro Partie</span></div>
+       <div class="kpi"><b>${avgM.replace('.',',')}</b><span>Fehler pro Partie</span></div>
+       <div class="kpi"><b>${st.W} · ${st.D} · ${st.L}</b><span>Siege · Remis · Niederlagen</span></div>
        <div class="kpi"><b>${lossOrder.length?esc(lossName[lossOrder[0][0]]||lossOrder[0][0]):'–'}</b><span>häufigstes Ende deiner Niederlagen</span></div>
      </div>
+     <p class="mute">Ein Patzer kostet dich mindestens 15 Prozentpunkte Gewinnchance, typisch ist eine eingestellte Figur: Vorher stehst du ausgeglichen mit etwa 50 % Gewinnchance, danach nur noch mit 10 %. Ein Fehler kostet 10 bis 15 Prozentpunkte, etwa ein verlorener Bauer. Kleinere Ungenauigkeiten zählt die App nicht mit.</p>
      <div class="btns"><button class="btn" id="toTrain">Training starten</button></div>
    </div>
-   <div class="card"><h2>Wo die Punkte hingehen</h2><p class="mute" style="margin:0">Anteil an verschenkter Gewinnchance, nach Fehlerart</p>
-     ${bars(st.cats.map(c=>({l:CAT[c].n,v:st.catLoss[c],n:st.catN[c],top:1})),r=>pct(r.v/st.total))}
+   <div class="card"><h2>Welche Fehler du machst</h2><p class="mute" style="margin:0">Alle Patzer und Fehler der ausgewerteten Partien, nach Art sortiert</p>
+     ${bars(st.cats.map(c=>({l:CAT[c].n,v:st.catN[c],top:1})),r=>r.v)}
    </div>
-   <div class="card"><h2>In welcher Phase</h2>
-     ${bars(['Eröffnung','Mittelspiel','Endspiel'].map(p=>({l:p,v:st.phase[p]||0})),r=>st.total?pct(r.v/st.total):'–')}
+   <div class="card"><h2>Wann sie passieren</h2><p class="mute" style="margin:0">Eröffnung heißt bis Zug 10, Endspiel heißt wenig Figuren auf dem Brett</p>
+     ${bars(['Eröffnung','Mittelspiel','Endspiel'].map(p=>({l:p,v:st.phase[p]||0})),r=>r.v)}
      <h3 style="margin-top:16px">Blunder-Check vor jedem Zug</h3>
      <p class="mute" style="margin:0">Was greift sein letzter Zug an? Was kann er nach meinem Zug schlagen oder schachen? Ist das Feld, auf das ich ziehe, gedeckt? Erst dann ziehen.</p>
    </div>
