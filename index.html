@@ -2086,16 +2086,19 @@ async function analyzeLoop(){
 }
 
 /* ---------- Statistik ---------- */
+/* Eröffnungszüge ohne Materialverlust sind Geschmack, kein Fehler (z. B. 1.b3) */
+function keepErr(e){return e.ply>=2&&!(e.ph==='Eröffnung'&&e.cat==='stellung')}
 function stats(){
   const G=newest(S.nAn).filter(g=>S.an[g.id]&&S.an[g.id].v===2);
   const st={G,n:G.length,catLoss:{},catN:{},total:0,errs:[],b:0,m:0,moves:0,fastMoves:0,fastErr:0,errT:0,lowClkErr:0,timeouts:0,thrown:0,ev20:0,phase:{},score:0,losses:0,lossBy:{}};
   for(const g of G){
     const A=S.an[g.id];
-    st.b+=A.b;st.m+=A.m;st.moves+=A.n;st.fastMoves+=A.fast;st.score+=g.score;st.ev20+=A.ev20;
+    const errs=A.errs.filter(keepErr);
+    st.b+=errs.filter(e=>e.d>=30).length;st.m+=errs.filter(e=>e.d<30).length;st.moves+=A.n;st.fastMoves+=A.fast;st.score+=g.score;st.ev20+=A.ev20;
     if(g.score===0){st.losses++;st.lossBy[g.res]=(st.lossBy[g.res]||0)+1}
     if(g.res==='timeout')st.timeouts++;
     if(A.maxEv>=300&&g.score<1)st.thrown++;
-    for(const e of A.errs){
+    for(const e of errs){
       st.errs.push({...e,g});st.total+=e.d;
       st.catLoss[e.cat]=(st.catLoss[e.cat]||0)+e.d;st.catN[e.cat]=(st.catN[e.cat]||0)+1;
       st.phase[e.ph]=(st.phase[e.ph]||0)+e.d;
@@ -2349,7 +2352,7 @@ function renderProg(){
   const el=$('#v-prog');
   const rs=ratingSeries();
   const G=Object.values(S.games).filter(g=>S.an[g.id]&&S.an[g.id].v===2).sort((a,b)=>a.end-b.end);
-  const roll=[];for(let i=0;i<G.length;i++){const w=G.slice(Math.max(0,i-4),i+1);roll.push({y:w.reduce((s,g)=>s+S.an[g.id].b,0)/w.length,l:fmtDate(G[i].end)})}
+  const roll=[];for(let i=0;i<G.length;i++){const w=G.slice(Math.max(0,i-4),i+1);roll.push({y:w.reduce((s,g)=>s+S.an[g.id].errs.filter(e=>keepErr(e)&&e.d>=30).length,0)/w.length,l:fmtDate(G[i].end)})}
   const L=S.log, wk=L.filter(x=>x.t>Date.now()-7*DAY), okAll=L.filter(x=>x.ok).length;
   const byC={};L.forEach(x=>{byC[x.c]=byC[x.c]||{n:0,ok:0};byC[x.c].n++;if(x.ok)byC[x.c].ok++});
   el.innerHTML=`<div class="grid">
