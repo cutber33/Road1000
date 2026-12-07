@@ -20,7 +20,8 @@
   --bg:#171a18; --card:#212522; --ink:#e6e9e5; --mute:#9aa39d; --line:#323833;
   --acc:#6fb3aa; --acc2:#243532; --bad:#e08a75; --bad2:#3a2723; --warn:#d9b14f; --warn2:#36301e; --good:#7fb87b;
   --sqL:#c9c4b4; --sqD:#7d8f6e;
-}}
+}
+.btn{color:#10201e}.btn.sec{color:var(--ink)}nav button.on{color:#10201e}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 button,input,select{font:inherit;color:inherit}
@@ -1886,7 +1887,8 @@ const CAT={
   deckung:{n:'Deckung aufgegeben',d:'Dein Zug hat eine andere Figur ungeschützt zurückgelassen.'},
   matt:{n:'Matt übersehen',d:'Nach deinem Zug konnte der Gegner Matt setzen.'},
   chance:{n:'Chance verpasst',d:'Der Gegner hat dir etwas geschenkt oder eine Taktik erlaubt und du hast sie nicht genutzt.'},
-  taktik:{n:'Taktik zugelassen',d:'Du hast eine Gabel, Fesselung oder einen Angriff des Gegners ermöglicht.'}
+  taktik:{n:'Gabel oder Schach zugelassen',d:'Nach deinem Zug konnte der Gegner mit Schach oder einem Doppelangriff Material gewinnen.'},
+  stellung:{n:'Stellungsfehler',d:'Kein direkter Materialverlust, aber der Zug verschlechtert deine Stellung deutlich. Im Endspiel ist das oft der falsche Königs- oder Bauernzug.'}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -2005,22 +2007,32 @@ async function analyzeGame(g,onPly){
     onPly&&onPly(k+1,fens.length);
   }
   const sg=g.col==='w'?1:-1, first=g.col==='w'?0:1;
-  const A={v:1,n:0,fast:0,b:0,m:0,i:0,maxEv:-99999,ev20:null,errs:[],ev:ev.map(x=>Math.round(x))};
+  const A={v:2,n:0,fast:0,b:0,m:0,i:0,maxEv:-99999,ev20:null,errs:[],ev:ev.map(x=>Math.round(x))};
   for(let k=first;k<mv.length;k+=2){
     A.n++;
     const before=sg*ev[k],after=sg*ev[k+1];
     A.maxEv=Math.max(A.maxEv,before);
     const think=clk[k]!=null?((k>=2&&clk[k-2]!=null?clk[k-2]:g.base)-clk[k]+g.inc):null;
     if(think!=null&&think<5)A.fast++;
-    const d=wc(before)-wc(after);
+    const m=mv[k];
+    const played=m.from+m.to+(m.promotion||'');
+    let d=wc(before)-wc(after), reply=bm[k+1], after2=after;
+    if(bm[k]&&played===bm[k].slice(0,played.length)&&bm[k].length===played.length)d=0;
+    if(d>=0.2){
+      /* Gegenprobe: Stellung nach dem besten Zug und nach dem Partiezug gleich tief rechnen */
+      const vd=Math.min(S.depth+2,14);
+      const cb=new Chess(fens[k]);uciMove(cb,bm[k]);
+      const rb=await eng.eval(cb.fen(),vd), rp=await eng.eval(fens[k+1],vd);
+      after2=-rp.cp;d=wc(-rb.cp)-wc(after2);
+      if(rp.best&&rp.best!=='(none)')reply=rp.best;
+    }
     if(d>=0.3)A.b++;else if(d>=0.2)A.m++;else if(d>=0.1)A.i++;
     if(d<0.2)continue;
-    const m=mv[k];
     const ch=new Chess(fens[k+1]);
-    const rep=uciMove(ch,bm[k+1]);
+    const rep=uciMove(ch,reply);
     let cat,threat=null;
     const prevGain=k>=1?(wc(sg*ev[k])-wc(sg*ev[k-1])):0;
-    if(after<=-9000&&before>-9000)cat='matt';
+    if(after2<=-9000&&before>-9000)cat='matt';
     else if(rep&&rep.captured){
       if(rep.to===m.to)cat='hingestellt';
       else{
@@ -2036,11 +2048,16 @@ async function analyzeGame(g,onPly){
     }else if(prevGain>=0.2)cat='chance';
     else{
       const c1=new Chess(fens[k]);const bmv=uciMove(c1,bm[k]);
-      cat=bmv&&(bmv.captured||bmv.san.includes('+'))&&wc(before)>0.2?'chance':'taktik';
+      let fork=false;
+      if(rep){
+        if(rep.san.includes('+'))fork=true;
+        else{const sw=new Chess(swapFen(ch.fen()));fork=sw.moves({verbose:true}).filter(x=>x.from===rep.to&&x.captured&&VAL[x.captured]>=3).length>=2}
+      }
+      cat=bmv&&(bmv.captured||bmv.san.includes('+'))&&wc(before)>0.2?'chance':fork?'taktik':'stellung';
     }
     const c2=new Chess(fens[k]);const bestM=uciMove(c2,bm[k]);
     const fm=Math.floor(k/2)+1, np=nonPawnMat(fens[k]);
-    A.errs.push({ply:k,san:m.san,uci:m.from+m.to,best:bm[k],bestSan:bestM?bestM.san:'',reply:bm[k+1],replySan:rep?rep.san:'',
+    A.errs.push({ply:k,san:m.san,uci:m.from+m.to,best:bm[k],bestSan:bestM?bestM.san:'',reply,replySan:rep?rep.san:'',
       d:Math.round(d*100),cat,threat,ph:fm<=10?'Eröffnung':np<=26?'Endspiel':'Mittelspiel',t:think,left:clk[k]!=null?clk[k]:null,
       fen:fens[k],last:k>0?mv[k-1].from+mv[k-1].to:null,lastSan:k>0?mv[k-1].san:''});
   }
@@ -2057,7 +2074,7 @@ async function analyzeLoop(){
     if(!eng)eng=makeEngine();
     await eng.ready;
     while(true){
-      const target=newest(S.nAn), todo=target.filter(g=>!S.an[g.id]);
+      const target=newest(S.nAn), todo=target.filter(g=>!S.an[g.id]||S.an[g.id].v!==2);
       if(!todo.length)break;
       const done=target.length-todo.length, g=todo[0];
       const A=await analyzeGame(g,(k,n)=>setStatus(`Analysiere Partie ${done+1} von ${target.length} <span class="bar"><i style="width:${Math.round(k/n*100)}%"></i></span>`,true));
@@ -2070,7 +2087,7 @@ async function analyzeLoop(){
 
 /* ---------- Statistik ---------- */
 function stats(){
-  const G=newest(S.nAn).filter(g=>S.an[g.id]);
+  const G=newest(S.nAn).filter(g=>S.an[g.id]&&S.an[g.id].v===2);
   const st={G,n:G.length,catLoss:{},catN:{},total:0,errs:[],b:0,m:0,moves:0,fastMoves:0,fastErr:0,errT:0,lowClkErr:0,timeouts:0,thrown:0,ev20:0,phase:{},score:0,losses:0,lossBy:{}};
   for(const g of G){
     const A=S.an[g.id];
@@ -2194,22 +2211,24 @@ function allPuzzles(){
 }
 function buildQueue(){
   const {list}=allPuzzles();const now=Date.now();
-  T.queue=list.filter(p=>(T.filter==='alle'||p.cat===T.filter)&&((S.pz[p.id]||{due:0}).due<=now))
+  const due=list.filter(p=>(T.filter==='alle'||p.cat===T.filter)&&((S.pz[p.id]||{due:0}).due<=now))
     .sort((a,b)=>a.rank-b.rank||b.d-a.d);
+  T.dueAll=due.length;T.queue=due.slice(0,15);T.size=T.queue.length;T.solved=0;T.ok=0;
 }
 function renderTrain(){
   const el=$('#v-train');
   const {st,list}=allPuzzles();
   if(!list.length){el.innerHTML=`<div class="card"><h2>Noch keine Aufgaben</h2><p class="mute">Sobald die ersten Partien analysiert sind, entstehen hier Aufgaben aus deinen eigenen Fehlern.</p></div>`;return}
-  if(!T.cur){buildQueue();nextPuzzle()}
+  if(!T.cur&&!T.roundDone){buildQueue();nextPuzzle()}
   const p=T.cur;
   const counts={};list.forEach(x=>counts[x.cat]=(counts[x.cat]||0)+1);
   const chips=`<div class="chips">${['alle',...st.cats].map(c=>`<button class="chip${T.filter===c?' on':''}" data-f="${c}">${c==='alle'?'Alle':esc(CAT[c].n)} (${c==='alle'?list.length:counts[c]||0})</button>`).join('')}</div>`;
+  if(!p&&T.roundDone){el.innerHTML=chips+`<div class="card"><h2>Runde geschafft</h2><p>${T.ok} von ${T.solved} Aufgaben im ersten Versuch gelöst.${T.dueAll>T.size?` Es warten noch ${T.dueAll-T.size} weitere.`:''}</p><div class="btns"><button class="btn" id="again">Noch eine Runde</button></div></div>`;bindChips();$('#again').onclick=()=>{T.roundDone=false;T.cur=null;renderTrain()};return}
   if(!p){el.innerHTML=chips+`<div class="card"><h2>Für heute alles erledigt</h2><p class="mute">Gelöste Aufgaben kommen nach einem, zwei, vier und mehr Tagen wieder. Spiel ein paar Partien, danach gibt es frischen Stoff.</p></div>`;bindChips();return}
   el.innerHTML=chips+`<div class="trainwrap">
     <div>${boardHTML(p.view.fen,p.col,p.view)}</div>
     <div class="card">
-      <div class="tinfo">${T.queue.length+1} fällig · <span class="catchip">${esc(CAT[p.cat].n)}</span></div>
+      <div class="tinfo">Aufgabe ${T.size-T.queue.length} von ${T.size} · <span class="catchip">${esc(CAT[p.cat].n)}</span></div>
       <div class="tinfo">Gegen ${esc(p.g.opp)} (${p.g.oppR}) am ${fmtDate(p.g.end)}, du hattest ${p.col==='w'?'Weiß':'Schwarz'}. <a href="${esc(p.g.url)}" target="_blank" rel="noopener">Partie ansehen</a></div>
       <div class="prompt" id="prompt">${p.prompt}</div>
       <div class="res" id="resTxt">${p.res||''}</div>
@@ -2221,11 +2240,11 @@ function renderTrain(){
   if($('#thr'))$('#thr').onclick=showThreat;
   if($('#sol'))$('#sol').onclick=()=>finish(false,null);
 }
-function bindChips(){document.querySelectorAll('#v-train .chip').forEach(b=>b.onclick=()=>{T.filter=b.dataset.f;T.queue=null;T.cur=null;renderTrain()})}
+function bindChips(){document.querySelectorAll('#v-train .chip').forEach(b=>b.onclick=()=>{T.filter=b.dataset.f;T.queue=null;T.cur=null;T.roundDone=false;renderTrain()})}
 function nextPuzzle(){
   if(!T.queue)buildQueue();
   const p=T.queue.shift();
-  if(!p){T.cur=null;return}
+  if(!p){T.cur=null;T.roundDone=T.size>0;return}
   p.col=p.fen.split(' ')[1];p.first=true;p.done=false;p.res='';
   const tp=p.threat&&new Chess(p.fen).get(p.threat);
   p.step=p.cat==='drohung'&&tp&&tp.color===p.col?'threat':'move';
@@ -2298,12 +2317,13 @@ function finish(ok,m){
   st.seen++;
   if(ok&&p.first){st.ok++;st.box=Math.min(st.box+1,IV.length-1);st.due=Date.now()+IV[st.box]*DAY-36e5}
   else{st.box=0;st.due=Date.now()+DAY-36e5}
+  T.solved++;if(ok&&p.first)T.ok++;
   S.pz[p.id]=st;S.log.push({t:Date.now(),ok:!!(ok&&p.first),c:p.cat});save();
-  const played=`In der Partie hast du <b>${esc(p.san)}</b> gespielt${p.replySan?`, danach war <b>${esc(p.replySan)}</b> stark für deinen Gegner`:''}.`;
+  const played=`In der Partie hast du <b>${esc(p.san)}</b> gespielt (roter Pfeil)${p.replySan?`, die starke Antwort darauf wäre <b>${esc(p.replySan)}</b> gewesen`:''}.`;
   p.view.fen=p.fen;p.view.sel=null;p.view.tg=null;
   p.view.arrows=[{u:p.uci,c:'r'},{u:p.best,c:'g'}];
   p.res=(ok?`<div class="note">${p.first?'Richtig.':'Jetzt passt es.'} ${m&&m.from+m.to!==p.best.slice(0,4)?`Auch gut, die Engine hätte ${esc(p.bestSan)} gespielt.`:''}</div>`
-          :`<div class="note warn">Bester Zug war <b>${esc(p.bestSan)}</b> (grüner Pfeil).</div>`)+`<p class="mute">${played} Roter Pfeil: dein Partiezug.</p>`;
+          :`<div class="note warn">Bester Zug war <b>${esc(p.bestSan)}</b> (grüner Pfeil).</div>`)+`<p class="mute">${played}</p>`;
   p.prompt=esc(CAT[p.cat].d);
   renderTrain();
 }
@@ -2328,7 +2348,7 @@ function lineChart(id,pts,o){
 function renderProg(){
   const el=$('#v-prog');
   const rs=ratingSeries();
-  const G=Object.values(S.games).filter(g=>S.an[g.id]).sort((a,b)=>a.end-b.end);
+  const G=Object.values(S.games).filter(g=>S.an[g.id]&&S.an[g.id].v===2).sort((a,b)=>a.end-b.end);
   const roll=[];for(let i=0;i<G.length;i++){const w=G.slice(Math.max(0,i-4),i+1);roll.push({y:w.reduce((s,g)=>s+S.an[g.id].b,0)/w.length,l:fmtDate(G[i].end)})}
   const L=S.log, wk=L.filter(x=>x.t>Date.now()-7*DAY), okAll=L.filter(x=>x.ok).length;
   const byC={};L.forEach(x=>{byC[x.c]=byC[x.c]||{n:0,ok:0};byC[x.c].n++;if(x.ok)byC[x.c].ok++});
