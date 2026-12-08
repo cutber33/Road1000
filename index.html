@@ -2020,8 +2020,8 @@ function makeEngine(){
   w.onerror=()=>setStatus('Die Engine startet in diesem Browser nicht.');
   const cmd=(c,u)=>new Promise(r=>{E.wait={u,r};w.postMessage(c)});
   E.ready=cmd('uci','uciok').then(()=>cmd('isready','readyok'));
-  E.eval=(fen,depth)=>{
-    const p=E.chain.then(()=>E.ready).then(()=>new Promise(r=>{E.cur={r,kind:'cp',val:0,pv:null};w.postMessage('position fen '+fen);w.postMessage('go depth '+depth)}));
+  E.eval=(fen,depth,only)=>{
+    const p=E.chain.then(()=>E.ready).then(()=>new Promise(r=>{E.cur={r,kind:'cp',val:0,pv:null};w.postMessage('position fen '+fen);w.postMessage('go depth '+depth+(only&&only.length?' searchmoves '+only.join(' '):''))}));
     E.chain=p.catch(()=>{});return p;
   };
   return E;
@@ -2616,7 +2616,7 @@ function panel(){
     return;
   }
   h+=p.gradeHTML||'';
-  h+=evRows([{l:`Mit ${esc(p.bestSan)} (bester Zug)`,cp:p.evB},{l:`Mit ${esc(p.san)} (deine Partie)`,cp:p.evP,bad:1},...(p.tryEv!=null&&p.tryUci!==p.best&&p.tryUci!==p.uci?[{l:`Mit ${esc(p.trySan)} (dein Versuch)`,cp:p.tryEv}]:[])]);
+  h+=evRows([{l:`Mit ${esc(p.bestSan)} (bester Zug)`,cp:p.evBest13??p.evB},{l:`Mit ${esc(p.san)} (deine Partie)`,cp:p.evP,bad:1},...(p.tryEv!=null&&p.tryUci!==p.best&&p.tryUci!==p.uci?[{l:`Mit ${esc(p.trySan)} (dein Versuch)`,cp:p.tryEv}]:[])]);
   h+=`<div class="why"><h4>Warum ${esc(p.san)} schlecht war</h4><p>${explainPlayed(p)}</p><h4>Was ${esc(p.bestSan)} besser macht</h4><p>${explainBest(p)}</p></div>
     <div class="btns"><button class="btn sec" id="v1">Variante nach ${esc(p.san)}</button><button class="btn sec" id="v2">Variante mit ${esc(p.bestSan)}</button></div>
     <details><summary>Was heißt „${esc(CAT[p.cat].n)}“?</summary><div>${esc(CAT[p.cat].d)}</div></details>
@@ -2664,13 +2664,14 @@ async function clickSq(sq){
     const u=m.from+m.to+(m.promotion||'');
     p.checking=true;setMsg('<p class="mute">Prüfe deinen Zug …</p>');refreshBoard();
     let evT;
+    /* alle Kandidaten von derselben Ausgangsstellung aus gleich tief rechnen, sonst sind die Werte nicht vergleichbar */
     if(c.in_checkmate())evT=10000;
-    else{const r=await engine().eval(c.fen(),13);evT=-r.cp;p.refute=r.best}
-    if(p.evBest13==null){const r=await engine().eval(p.fen,13);p.evBest13=r.cp}
+    else{const r=await engine().eval(p.fen,14,[u]);evT=r.cp;p.refute=r.pv[1]||null}
+    if(p.evBest13==null){const a=await engine().eval(p.fen,14,[p.best]), b=await engine().eval(p.fen,14);p.evBest13=Math.max(a.cp,b.cp);p.best14=b.cp>a.cp+20?b.best:p.best}
     p.checking=false;
-    const ref=Math.max(p.evBest13,p.evB);
+    const ref=p.evBest13;
     const loss=Math.max(0,(wc(ref)-wc(evT))*50);
-    const isBest=u===p.best||evT>=ref;
+    const isBest=u===p.best||evT>=ref-10;
     const g=isBest?{c:'best',t:'Bester Zug'}:loss<=2?{c:'good',t:'Sehr gut'}:loss<=5?{c:'good',t:'Gut'}:loss<=10?{c:'ok',t:'Spielbar'}:{c:'no',t:'Reicht nicht'};
     p.tryEv=evT;p.tryUci=u;p.trySan=m.san;
     if(g.c==='no'){
@@ -2681,7 +2682,7 @@ async function clickSq(sq){
       setTimeout(()=>{if(T.cur!==p||p.done||p.var)return;p.view.fen=p.fen;p.view.hl=p.last?[p.last.slice(0,2),p.last.slice(2,4)]:[];p.view.arrows=[];refreshBoard()},1800);
       return;
     }
-    const extra=g.c==='best'?'Genau den Zug hätte auch die Engine gespielt.':g.c==='ok'?`Spielbar, aber es geht besser: Die Engine hätte <b>${esc(p.bestSan)}</b> gespielt, damit hättest du ${winP(ref)} % statt ${winP(evT)} %.`:`Die Engine hätte <b>${esc(p.bestSan)}</b> gespielt, der Unterschied ist klein (${Math.round(loss)} Prozentpunkte).`;
+    const extra=g.c==='best'?(u===p.best?'Genau den Zug hätte auch die Engine gespielt.':`Gleich gut wie der Engine-Vorschlag ${esc(p.bestSan)} oder sogar besser, beide Züge wurden gleich tief nachgerechnet.`):g.c==='ok'?`Spielbar, aber es geht besser: Die Engine hätte <b>${esc(p.bestSan)}</b> gespielt, damit hättest du ${winP(ref)} % statt ${winP(evT)} %.`:`Die Engine hätte <b>${esc(p.bestSan)}</b> gespielt, der Unterschied ist klein (${Math.round(loss)} Prozentpunkte).`;
     finish({grade:g,m,extra,ok:g.c!=='ok'});
     return;
   }
