@@ -81,9 +81,10 @@ details>div{padding-top:6px;font-size:14px}
   <div class="goal"><span id="gRest"></span><div class="meter"><i id="gBar" style="width:0"></i></div><b id="gNow">–</b></div>
 </div>
 <nav id="nav">
-  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Übersicht</button>
-  <button data-v="train"><svg viewBox="0 0 24 24"><path d="M9 21h6M8 17h8l-1-5 2-3-3-4H9L7 9l2 3z"/></svg>Training</button>
-  <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Einstellungen</button>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Heute</button>
+  <button data-v="train"><svg viewBox="0 0 24 24"><path d="M9 21h6M8 17h8l-1-5 2-3-3-4H9L7 9l2 3z"/></svg>Üben</button>
+  <button data-v="stats"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Statistik</button>
+  <button data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Mehr</button>
 </nav>
 <div class="status" id="status"></div>
 
@@ -91,41 +92,45 @@ details>div{padding-top:6px;font-size:14px}
 .period{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 12px}
 .period button{flex:1;border:0;background:none;border-radius:7px;padding:7px 2px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;min-height:36px}
 .period button.on{background:var(--card2);color:var(--ink)}
-.form{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;overflow:hidden;color:var(--ink);font:inherit;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left}
-.ring{position:relative;width:116px;height:116px}
+.today{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;padding:6px 2px 18px}
+.ring{position:relative;width:120px;height:120px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .in b{font:800 36px/1 var(--num);font-stretch:72%}
-.ring .in span{font-size:11px;color:var(--mute);margin-top:2px}
-.form .facts{display:grid;gap:8px}
-.form .fact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:6px}
-.form .fact:last-child{border:0;padding:0}
-.form .fact span{font-size:12px;color:var(--mute)}
-.form .fact b{font:700 19px/1 var(--num);font-stretch:80%;white-space:nowrap;text-align:right}
-.up{color:var(--good)}.down{color:var(--bad)}
-.focus{display:block;width:100%;text-align:left;cursor:pointer;background:var(--acc2);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:10px;color:var(--ink)}
+.ring .in b{font:800 42px/1 var(--num);font-stretch:72%}
+.ring .in span{font-size:12px;color:var(--mute)}
+.today small{display:block;font-size:12px;color:var(--mute)}
+.today .tx b{display:block;font:800 24px/1.1 var(--num);font-stretch:78%;margin:2px 0 10px}
 .focus small{display:block;font-size:12px;color:var(--mute)}
-.focus b{font:800 22px/1.15 var(--num);font-stretch:80%}
-.focus span{display:block;font-size:13px;margin-top:3px}
-.sec-h{font-size:12px;color:var(--mute);margin:16px 2px 6px;font-weight:600}
-.tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;min-height:118px;position:relative}
-.tile:focus-visible,.form:focus-visible,.focus:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.tile .lab{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
-.tile .lab::after{content:"›";font-size:15px;line-height:1;opacity:.5}
-.tile .val{font:800 30px/1.05 var(--num);font-stretch:75%}
-.tile .val small{font:600 13px var(--num);font-stretch:90%;color:var(--mute)}
-.tile .sub{font-size:12px;color:var(--mute);line-height:1.35}
-.tile .viz{margin-top:auto;height:30px;position:relative}
-.tile .viz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tile.wide{grid-column:1/-1;min-height:0}
-.mini{display:grid;gap:5px;margin-top:auto}
-.mini div{display:grid;grid-template-columns:minmax(0,1fr) 40%;gap:6px;align-items:center;font-size:11px;color:var(--mute)}
-.mini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini i{display:block;height:5px;border-radius:3px;background:var(--acc)}
-.seg{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:auto;gap:2px}
-.seg i{display:block;height:100%}
+.focus b{display:block;font:800 22px/1.15 var(--num);font-stretch:80%;margin:2px 0 6px}
+.focus p{font-size:14px;color:var(--mute);margin:0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.kv .k{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv .k span{display:block;font-size:12px;color:var(--mute)}
+.kv .k b{display:block;font:800 26px/1.1 var(--num);font-stretch:75%;margin:2px 0}
+.kv .k small{display:block;font-size:11px;color:var(--mute);line-height:1.3}
+.intro .inp,.inp{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-size:16px;width:100%;max-width:340px;min-height:44px;margin-top:4px}
+.sec-h{font-size:12px;color:var(--mute);margin:18px 4px 6px;font-weight:600}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;padding:12px 14px;border-bottom:1px solid var(--line);min-height:48px}
+.row:last-child{border-bottom:0}
+.row:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.row>span{font-size:15px}
+.row>b{font-weight:700;text-align:right;white-space:nowrap;font-size:15px}
+.row>em{font-style:normal;font-size:12px;color:var(--acc);white-space:nowrap}
+.row>i{font-style:normal;color:var(--mute);font-size:18px;line-height:1}
+.mode>span b{display:block;font-size:16px}
+.mode>span small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:1px}
+.mode{padding:14px}
+.bc{margin-top:12px}
+.charts .chart{padding:2px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline}
+.ch span{font-size:13px;color:var(--mute);font-weight:600}
+.ch b{font:800 22px/1 var(--num);font-stretch:78%}
+.ch b small{font-size:14px}
+.fig{position:relative;height:200px;margin:6px 0}
+.fig.sm{height:120px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.up{color:var(--good)}.down{color:var(--bad)}
 .bars{display:grid;gap:8px;margin:6px 0}
 .brow{display:grid;grid-template-columns:minmax(0,10.5em) 1fr 3em;gap:10px;align-items:center;font-size:14px}
 .btrack{height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
@@ -136,9 +141,7 @@ details>div{padding-top:6px;font-size:14px}
 .tbl th{text-align:left;font-weight:600;color:var(--mute);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--line)}
 .tbl td{padding:7px 6px;border-bottom:1px solid var(--line)}
 .tbl td.n,.tbl th.n{text-align:right;white-space:nowrap}
-.fig{position:relative;height:210px;margin:6px 0}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin:2px 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin:2px 0 4px}
 .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--acc);vertical-align:middle;margin-right:5px}
 .legend i.tr{border-top:2px dashed var(--ink);opacity:.7}
 .legend i.dot{width:6px;height:6px;border:0;border-radius:3px;background:var(--mute);opacity:.6}
@@ -152,7 +155,18 @@ details>div{padding-top:6px;font-size:14px}
 .sheet .x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:18px;background:var(--card2);text-align:center;line-height:36px;font-size:18px}
 .sheet .card{margin-bottom:10px}
 .pill{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;background:var(--card2)}
-.pill.good{background:var(--good2);color:var(--good)}.pill.bad{background:var(--bad2);color:var(--bad)}.pill.warn{background:var(--warn2);color:var(--warn)}.pill.acc{background:var(--acc2);color:var(--acc)}
+.pill.acc{background:var(--acc2);color:var(--acc)}
+.mhead{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.mhead h2{font:800 24px/1 var(--num);font-stretch:78%;margin:0}
+.back{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center;line-height:34px;font-size:22px;box-sizing:border-box}
+.seg3{display:flex;gap:4px;margin:0 0 10px}
+.seg3 button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font-size:13px;font-weight:600;cursor:pointer;min-height:34px;color:var(--mute)}
+.seg3 button.on{color:var(--ink);border-color:var(--acc)}
+.lesson .card{margin-bottom:10px}
+.lesson p{font-size:15px}
+.memo{border-left:3px solid var(--acc);padding:6px 0 6px 12px;font-weight:700;margin-top:4px}
+.exb .board{max-width:420px}
+.bad-t{color:var(--bad)}
 </style>
 <section id="v-home"></section>
 
@@ -175,9 +189,8 @@ details>div{padding-top:6px;font-size:14px}
 .sq.wrong{animation:shake .35s}
 .sq.ok::before{content:"";position:absolute;inset:0;background:rgba(79,138,76,.45)}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.pc{position:relative;font-size:min(9.4vw,50px);line-height:1;font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols2",serif;pointer-events:none}
-.pc.w{color:#fbfaf6;text-shadow:0 0 1px #222,0 0 1px #222,0 0 1px #222,0 1px 1px rgba(0,0,0,.35)}
-.pc.b{color:#1d201e;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.pc{display:block;width:100%;height:100%;background-size:100% 100%;pointer-events:none;position:relative}
+.pc.wP{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}.pc.wB{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}.pc.wN{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}.pc.wR{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}.pc.wQ{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}.pc.wK{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}.pc.bP{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}.pc.bB{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}.pc.bN{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}.pc.bR{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}.pc.bQ{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}.pc.bK{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
 .coord{position:absolute;font-size:10px;font-weight:600;opacity:.6;pointer-events:none;color:#26302a}
 .coord.f{right:3px;bottom:1px}.coord.r{left:3px;top:1px}
 .arrows{position:absolute;inset:0;pointer-events:none}
@@ -208,6 +221,7 @@ details>div{padding-top:6px;font-size:14px}
 .qcbtns .btn{min-height:52px;font-size:16px}
 </style>
 <section id="v-train" class="hide"></section>
+<section id="v-stats" class="hide"></section>
 <section id="v-set" class="hide"></section>
 </div>
 <div id="sheet"></div>
@@ -1967,7 +1981,6 @@ if (typeof define !== 'undefined')
 {
 const KEY='road1000.v1', AV=3;
 const VAL={p:1,n:3,b:3,r:5,q:9,k:0};
-const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const DRAWS=['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'];
 const MY={p:'deinen Bauern',n:'deinen Springer',b:'deinen Läufer',r:'deinen Turm',q:'deine Dame',k:'deinen König'};
 const HIS={p:'seinen Bauern',n:'seinen Springer',b:'seinen Läufer',r:'seinen Turm',q:'seine Dame',k:'seinen König'};
@@ -1996,7 +2009,7 @@ const DAY=864e5, IV=[0,1,2,4,8,16,32];
 
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.user=S.user||'cutber33';S.depth=S.depth||11;S.days=S.days||30;S.monthsDone=S.monthsDone||{};S.games=S.games||{};S.an=S.an||{};S.pz=S.pz||{};S.log=S.log||[];S.qlog=S.qlog||[];
+S.user=S.user||'';S.depth=S.depth||11;S.days=S.days||30;S.monthsDone=S.monthsDone||{};S.games=S.games||{};S.an=S.an||{};S.pz=S.pz||{};S.log=S.log||[];S.qlog=S.qlog||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){setStatus('Speichern im Browser nicht möglich.')}}
 
 /* ---------- Engine ---------- */
@@ -2285,7 +2298,7 @@ function patterns(){
 
 function setStatus(h,raw){$('#status').innerHTML=raw?h:esc(h)}
 function header(){
-  const rs=ratingSeries(true);if(!rs.length)return;
+  const rs=ratingSeries(true);$('.goal').style.visibility=rs.length?'visible':'hidden';if(!rs.length)return;
   const now=rs[rs.length-1].r;
   $('#gNow').textContent=now;
   $('#gRest').textContent=now>=1000?'Ziel erreicht':`noch ${1000-now}`;
@@ -2344,150 +2357,139 @@ function openSheet(title,html,after){
   after&&after(el,close);
 }
 
-/* ---------- Übersicht ---------- */
+/* ---------- Heute ---------- */
 const lossName={resigned:'aufgegeben',checkmated:'matt gesetzt',timeout:'Zeit abgelaufen',abandoned:'Partie verlassen'};
 const PERIODS=[[14,'2 Wo.'],[30,'1 Mon.'],[90,'3 Mon.'],[180,'6 Mon.'],[365,'1 Jahr']];
 const periodName=()=>({14:'den letzten zwei Wochen',30:'dem letzten Monat',90:'den letzten drei Monaten',180:'dem letzten halben Jahr',365:'dem letzten Jahr'}[S.days]);
-function ringSVG(val,color){
-  const r=56,c=2*Math.PI*r,f=Math.max(0,Math.min(1,(val||0)/100));
-  return `<svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--card2)" stroke-width="10"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/></svg>`;
+const GOAL=15;
+const todayKey=()=>new Date().toDateString();
+const doneToday=()=>S.day&&S.day.d===todayKey()?S.day.n:0;
+function bump(){const d=todayKey();if(!S.day||S.day.d!==d)S.day={d,n:0};S.day.n++;save()}
+function ringSVG(f,color,size=132,sw=10){
+  const r=size/2-sw/2-1,c=2*Math.PI*r;f=Math.max(0,Math.min(1,f||0));
+  return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--card2)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/></svg>`;
+}
+function startScreen(el){
+  el.innerHTML=`<div class="card intro"><h2>Training aus deinen eigenen Partien</h2><p>Die App lädt deine Rapid-Partien von chess.com, wertet sie mit Stockfish direkt im Browser aus und zeigt dir, welche Fehler dich am meisten kosten. Daraus entstehen Übungen.</p>
+    <label class="mute" for="u0">Benutzername auf chess.com</label><input id="u0" class="inp" value="${esc(S.user)}" placeholder="z. B. hikaru" autocapitalize="off" autocomplete="off">
+    <div class="btns"><button class="btn" id="go0">Partien laden</button></div><p class="mute" style="margin-top:10px">Alles bleibt auf deinem Gerät. Die erste Auswertung dauert ein paar Minuten.</p></div>`;
+  $('#go0').onclick=async()=>{const v=$('#u0').value.trim();if(!v)return;S.user=v;save();if(await loadGames()){renderAll();analyzeLoop()}};
+}
+function recommend(){
+  const st=stats();const top=st.mainCat;
+  const {list}=allPuzzles();const due=list.filter(p=>TRAIN_CATS.includes(p.cat)&&((S.pz[p.id]||{due:0}).due<=Date.now())).length;
+  return {st,top,due};
 }
 function renderHome(){
   const el=$('#v-home');
-  if(!Object.keys(S.games).length){
-    el.innerHTML=`<div class="card"><h2>Los geht’s</h2><p>Die App lädt deine Rapid-Partien von chess.com, lässt Stockfish hier im Browser drüberlaufen und baut aus deinen Fehlern Trainingsaufgaben.</p>
-    <label class="mute" for="u0">chess.com-Name</label><br><input id="u0" value="${esc(S.user)}" style="padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;width:100%;max-width:320px">
-    <div class="btns"><button class="btn" id="go0">Partien laden und analysieren</button></div></div>`;
-    $('#go0').onclick=async()=>{S.user=$('#u0').value.trim()||S.user;save();if(await loadGames()){renderAll();analyzeLoop()}};
-    return;
-  }
+  if(!Object.keys(S.games).length){startScreen(el);return}
+  const {st,top,due}=recommend();
+  const n=doneToday(), rs=ratingSeries(true), rNow=rs.length?rs[rs.length-1].r:0;
+  const sr=series(), acc=sr.acc.filter(x=>x!=null), last5=acc.length?avg(acc.slice(-5)):null, accAvg=avg(acc);
+  const L=LESSONS.find(l=>l.cat===top);
+  el.innerHTML=`
+  <div class="today">
+    <div class="ring">${ringSVG(n/GOAL,n>=GOAL?'var(--good)':'var(--acc)')}<div class="in"><b>${n}</b><span>von ${GOAL}</span></div></div>
+    <div class="tx"><small>Heute</small><b>${n>=GOAL?'Tagesziel geschafft':n?'Weiter so':'Noch nichts geübt'}</b>
+      <button class="btn" id="goDaily">${n?'Weiter üben':'Training starten'}</button></div>
+  </div>
+  ${top?`<div class="card focus"><small>Dein Schwerpunkt</small><b>${esc(CAT[top].n)}</b><p>${esc(CAT[top].d)}</p>
+    <div class="btns">${L?`<button class="btn sec" id="goLes">Lektion lesen</button>`:''}<button class="btn sec" id="goTac">Taktik dazu</button></div></div>`:''}
+  <div class="kv">
+    <button class="k" data-go="stats"><span>Wertung</span><b>${rNow||'–'}</b><small>Ziel 1000</small></button>
+    <button class="k" data-go="stats"><span>Genauigkeit</span><b>${last5==null?'–':Math.round(last5)}</b><small>${last5==null?'wird berechnet':`letzte 5, Schnitt ${Math.round(accAvg)}`}</small></button>
+    <button class="k" data-go="stats"><span>Patzer</span><b>${st.n?dec(st.b/st.n):'–'}</b><small>pro Partie</small></button>
+  </div>
+  ${!st.n?`<p class="mute">Die Auswertung läuft. Die Übersicht füllt sich nach und nach.</p>`:''}`;
+  $('#goDaily').onclick=()=>{T.mode=due?'pz':'tac';if(due){T.filter='alle';resetRound()}else if(top)T.theme=THEMES.find(t=>t.cats.includes(top))?.id||'fork';show('train')};
+  if($('#goLes'))$('#goLes').onclick=()=>{T.mode='les';T.les=L.id;show('train')};
+  if($('#goTac'))$('#goTac').onclick=()=>{T.mode='tac';T.theme=THEMES.find(t=>t.cats.includes(top))?.id||'fork';T.tp=null;show('train')};
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show('stats'));
+}
+
+/* ---------- Statistik ---------- */
+function renderStats(){
+  const el=$('#v-stats');
+  if(!Object.keys(S.games).length){el.innerHTML='';return}
   const per=`<div class="period">${PERIODS.map(([d,l])=>`<button data-d="${d}" class="${S.days===d?'on':''}">${l}</button>`).join('')}</div>`;
   const bindPer=()=>el.querySelectorAll('.period button').forEach(b=>b.onclick=async()=>{S.days=+b.dataset.d;save();resetRound();T.qc=null;renderAll();if(await loadGames())renderAll();analyzeLoop()});
+  if(!periodGames().length){el.innerHTML=per+`<div class="card"><p class="mute">Keine Rapid-Partien in ${periodName()}.</p></div>`;bindPer();return}
   const st=stats();
-  if(!periodGames().length){el.innerHTML=per+`<div class="card"><h2>Keine Partien</h2><p class="mute">In ${periodName()} hast du keine Rapid-Partie gespielt. Wähl einen längeren Zeitraum.</p></div>`;bindPer();return}
-  if(!st.n){el.innerHTML=per+`<div class="card"><h2>Analyse läuft</h2><p class="mute">Deine Partien aus ${periodName()} werden ausgewertet, pro Partie dauert das zehn bis zwanzig Sekunden. Die Übersicht füllt sich nach und nach.</p></div>`;bindPer();return}
-  const sr=series(), acc=sr.acc.filter(x=>x!=null), last5=avg(acc.slice(-5)), accAvg=avg(acc);
-  const ringCol=last5>=accAvg+2?'var(--good)':last5<=accAvg-2?'var(--warn)':'var(--acc)';
-  const rs=ratingSeries(), rNow=rs.length?rs[rs.length-1].r:0, rD=rs.length?rNow-rs[0].r:0;
-  const top=st.mainCat, nE=st.errs.length;
+  if(!st.n){el.innerHTML=per+`<div class="card"><p class="mute">Die Partien aus ${periodName()} werden ausgewertet.</p></div>`;bindPer();return}
+  const sr=series(), rs=ratingSeries(), acc=sr.acc.filter(x=>x!=null), P=patterns();
+  const rNow=rs[rs.length-1].r, rD=rNow-rs[0].r;
   const fastShareErr=st.errT?st.fastErr/st.errT:0;
-  const P=patterns(), maxC=Math.max(...st.cats.map(c=>st.catN[c]),1);
-  const op=openingStats();const opR=op.list.filter(r=>r.n>=3);
-  const bestOp=opR.slice().sort((a,b)=>b.s/b.n-a.s/a.n)[0], worstOp=opR.slice().sort((a,b)=>a.s/a.n-b.s/b.n)[0];
+  const top=st.mainCat, ph=['Eröffnung','Mittelspiel','Endspiel'].sort((a,b)=>(st.phase[b]||0)-(st.phase[a]||0))[0];
   const bestTime=P.time.filter(t=>t.n>=3).sort((a,b)=>b.s-a.s)[0];
-  const L=S.log, okAll=L.filter(x=>x.ok).length;
-  const tdA=trendDelta(acc), tdB=trendDelta(sr.blun);
+  const op=openingStats().list.filter(r=>r.n>=3).sort((a,b)=>b.s/b.n-a.s/a.n)[0];
+  const row=(k,l,v)=>`<button class="row" data-s="${k}"><span>${l}</span><b>${v}</b><i>›</i></button>`;
+  const chart=(id,l,v,tr)=>`<div class="chart"><div class="ch"><span>${l}</span><b>${v}</b></div><div class="fig sm"><svg id="${id}"></svg></div><div class="mute">${tr}</div></div>`;
   el.innerHTML=per+`
-  <button class="form" data-s="acc">
-    <div class="ring">${ringSVG(last5,ringCol)}<div class="in"><b>${Math.round(last5)}</b><span>Genauigkeit</span><span>letzte 5 Partien</span></div></div>
-    <div class="facts">
-      <div class="fact"><span>Letzte 5 Partien gegen deinen Schnitt</span><b class="${last5>=accAvg?'up':'down'}">${last5>=accAvg?'+':'−'}${dec(Math.abs(last5-accAvg))}</b></div>
-      <div class="fact"><span>Wertung im Zeitraum</span><b>${rNow} <small class="${rD>=0?'up':'down'}" style="font-size:13px">${rD>=0?'+':'−'}${Math.abs(rD)}</small></b></div>
-      <div class="fact"><span>Patzer pro Partie</span><b>${dec(st.b/st.n)}</b></div>
-    </div>
-  </button>
-  ${top?`<button class="focus" data-s="main"><small>Deine größte Baustelle in ${st.n} Partien</small><b>${esc(CAT[top].n)}</b><span>${st.catN[top]} von ${nE} Patzern und Fehlern. Tippen zum Trainieren.</span></button>`:''}
-  <div class="sec-h">Entwicklung</div>
-  <div class="tiles">
-    <button class="tile" data-s="rating"><span class="lab">Wertung</span><span class="val">${rNow}<small> ${rD>=0?'+':'−'}${Math.abs(rD)}</small></span><span class="viz"><svg id="spR"></svg></span></button>
-    <button class="tile" data-s="acc"><span class="lab">Genauigkeit</span><span class="val">${Math.round(accAvg)}<small> %</small></span><span class="sub">${tdA==null?'':(tdA>=0?'steigt':'fällt')+' im Zeitraum'}</span><span class="viz"><svg id="spA"></svg></span></button>
-    <button class="tile" data-s="blunder"><span class="lab">Patzer pro Partie</span><span class="val">${dec(st.b/st.n)}</span><span class="sub">${tdB==null?'':(tdB<=0?'werden weniger':'werden mehr')}</span><span class="viz"><svg id="spB"></svg></span></button>
-    <button class="tile" data-s="result"><span class="lab">Bilanz</span><span class="val">${st.W}<small>S </small>${st.D}<small>R </small>${st.L}<small>N</small></span>
-      <span class="seg"><i style="flex:${st.W};background:var(--good)"></i><i style="flex:${st.D};background:var(--mute)"></i><i style="flex:${st.L};background:var(--bad)"></i></span></button>
+  <div class="card charts">
+    ${chart('cR','Wertung',`${rNow} <small class="${rD>=0?'up':'down'}">${rD>=0?'+':'−'}${Math.abs(rD)}</small>`,trendHTML(rs.map(p=>p.r),'Punkte',0,true))}
+    ${chart('cA','Genauigkeit',`${dec(avg(acc))} %`,trendHTML(acc,'Prozentpunkte',1,true))}
+    ${chart('cB','Patzer pro Partie',dec(st.b/st.n),trendHTML(sr.blun,'',1,false))}
+    ${LEG(false)}
+    <details><summary>Wie lese ich das?</summary><div>Punkte sind einzelne Partien, die farbige Linie ist der Schnitt über fünf Partien, die gestrichelte Linie der lineare Trend im gewählten Zeitraum. Die Genauigkeit wird ähnlich wie bei Lichess aus der Gewinnchance vor und nach jedem Zug berechnet und kann von chess.com etwas abweichen. Ein Patzer kostet mindestens 15 Prozentpunkte Gewinnchance, etwa eine eingestellte Figur.</div></details>
   </div>
   <div class="sec-h">Fehler</div>
-  <div class="tiles">
-    <button class="tile" data-s="cats"><span class="lab">Fehlerarten</span><div class="mini">${st.cats.filter(c=>c!=='stellung').slice(0,3).map(c=>`<div><span>${esc(CAT[c].n)}</span><i style="width:${st.catN[c]/maxC*100}%"></i></div>`).join('')}</div></button>
-    <button class="tile" data-s="phase"><span class="lab">Wann</span><div class="mini">${['Eröffnung','Mittelspiel','Endspiel'].map(p=>`<div><span>${p}</span><i style="width:${(st.phase[p]||0)/Math.max(1,...Object.values(st.phase))*100}%"></i></div>`).join('')}</div></button>
-    <button class="tile" data-s="tempo"><span class="lab">Schnell gezogen</span><span class="val">${Math.round(fastShareErr*100)}<small> %</small></span><span class="sub">der Patzer in unter 5 Sekunden</span></button>
-    <button class="tile" data-s="thrown"><span class="lab">Gewinn verschenkt</span><span class="val">${st.thrown.length}<small> / ${st.n}</small></span><span class="sub">klar besser gestanden, nicht gewonnen</span></button>
+  <div class="list">
+    ${row('cats','Häufigster Fehler',top?esc(CAT[top].n):'–')}
+    ${row('phase','Meiste Fehler in',ph)}
+    ${row('tempo','Patzer in unter 5 Sek.',pct(fastShareErr))}
+    ${row('thrown','Gewinn verschenkt',`${st.thrown.length} von ${st.n}`)}
   </div>
-  <div class="sec-h">Muster</div>
-  <div class="tiles">
-    <button class="tile" data-s="tilt"><span class="lab">Nach Niederlagen</span><span class="val">${P.tilt.nL>=3?Math.round(P.tilt.L*100)+'<small> %</small>':'–'}</span><span class="sub">${P.tilt.nL>=3&&P.tilt.nW>=3?`Punkte direkt danach, nach Siegen ${Math.round(P.tilt.W*100)} %`:'zu wenige direkte Folgepartien'}</span></button>
-    <button class="tile" data-s="time"><span class="lab">Tageszeit</span><span class="val" style="font-size:24px">${bestTime?esc(bestTime.l):'–'}</span><span class="sub">${bestTime?`spielst du am besten, ${Math.round(bestTime.s*100)} % Punkte`:'zu wenige Partien'}</span></button>
-    <button class="tile" data-s="color"><span class="lab">Weiß / Schwarz</span><span class="val">${P.col.map(c=>c.n?Math.round(c.s*100):'–').join('<small> / </small>')}<small> %</small></span><span class="sub">Punkte nach Farbe</span></button>
-    <button class="tile" data-s="opp"><span class="lab">Gegnerstärke</span><div class="mini">${P.opp.map(o=>`<div><span>${o.l.split(' ')[0]} ${o.n?Math.round(o.s*100)+' %':''}</span><i style="width:${(o.s||0)*100}%"></i></div>`).join('')}</div></button>
-  </div>
-  <div class="sec-h">Eröffnung, Uhr und Training</div>
-  <div class="tiles">
-    <button class="tile wide" data-s="open"><span class="lab">Eröffnungen</span><span class="sub" style="font-size:13px;color:var(--ink)">${bestOp?`Am besten läuft ${esc(bestOp.name)} mit ${bestOp.col==='w'?'Weiß':'Schwarz'} (${pct(bestOp.s/bestOp.n)} Punkte)`:'Noch zu wenig Partien pro Eröffnung'}${worstOp&&worstOp!==bestOp?`, am schlechtesten ${esc(worstOp.name)} mit ${worstOp.col==='w'?'Weiß':'Schwarz'} (${pct(worstOp.s/worstOp.n)}).`:'.'}</span></button>
-    <button class="tile" data-s="clock"><span class="lab">Uhr</span><span class="val">${st.timeouts}</span><span class="sub">auf Zeit verloren, ${st.lowClkErr} Fehler unter 1 Minute</span></button>
-    <button class="tile" data-s="train"><span class="lab">Training</span><span class="val">${L.length}</span><span class="sub">${L.length?`Aufgaben, ${pct(okAll/L.length)} im ersten Versuch`:'noch keine Aufgaben gelöst'}</span></button>
+  <div class="sec-h">Ergebnisse</div>
+  <div class="list">
+    ${row('result','Bilanz',`${st.W} S · ${st.D} R · ${st.L} N`)}
+    ${row('color','Weiß / Schwarz',P.col.map(c=>c.n?pct(c.s):'–').join(' / '))}
+    ${row('opp','Gegen Stärkere',P.opp[0].n?pct(P.opp[0].s):'–')}
+    ${row('tilt','Nach einer Niederlage',P.tilt.nL>=3?pct(P.tilt.L):'–')}
+    ${row('time','Beste Tageszeit',bestTime?bestTime.l:'–')}
+    ${row('clock','Auf Zeit verloren',String(st.timeouts))}
+    ${row('open','Beste Eröffnung',op?esc(op.name):'–')}
   </div>`;
   bindPer();
-  spark('spR',rs.map(p=>p.r),{raw:true});
-  spark('spA',acc);
-  spark('spB',sr.blun);
-  el.querySelectorAll('[data-s]').forEach(t=>t.onclick=()=>homeSheet(t.dataset.s,st));
+  trendChart('cR',rs.map(p=>p.r),rs.map(p=>fmtDate(p.t)),{raw:true,ref:1000,refL:'1000'});
+  trendChart('cA',sr.acc,sr.lab,{});
+  trendChart('cB',sr.blun,sr.lab,{dp:1});
+  el.querySelectorAll('.row').forEach(t=>t.onclick=()=>statSheet(t.dataset.s,st));
 }
-function homeSheet(k,st){
-  const sr=series(), P=patterns();
+function statSheet(k,st){
+  const P=patterns();
   const fastShareMoves=st.moves?st.fastMoves/st.moves:0, fastShareErr=st.errT?st.fastErr/st.errT:0;
-  const checklist=`<div class="card"><h3 style="margin-top:0">Blunder-Check vor jedem Zug</h3><p>Was greift sein letzter Zug an? Was kann er nach meinem Zug schlagen oder mit Schach beantworten? Ist das Feld, auf das ich ziehe, gedeckt? Erst dann ziehen.</p></div>`;
-  const toTrain=(el,close,cat)=>{const b=el.querySelector('#goT');if(b)b.onclick=()=>{close();if(cat)T.filter=cat;T.mode='pz';resetRound();show('train')}};
-  if(k==='main'){
-    const top=st.mainCat;if(!top)return;
-    openSheet('Größte Baustelle',`<div class="card"><h2>${esc(CAT[top].n)}</h2><p>${esc(CAT[top].d)}</p><p class="mute">${st.catN[top]} von ${st.errs.length} Patzern und Fehlern aus ${periodName()} gehören in diese Kategorie. Das Training zeigt sie dir zuerst.</p><div class="btns"><button class="btn" id="goT">${esc(CAT[top].n)} trainieren</button></div></div>${checklist}`,(el,c)=>toTrain(el,c,top));
-  }else if(k==='acc'){
-    const acc=sr.acc.filter(x=>x!=null), opp=sr.opp.filter(x=>x!=null);
-    openSheet('Genauigkeit',`<div class="card">${LEG(false)}<div class="fig"><svg id="chA"></svg></div><p>${trendHTML(sr.acc.filter(x=>x!=null),'Prozentpunkte',1,true)}</p>
-      <p class="mute">Im Schnitt ${dec(avg(acc))} %, deine Gegner ${dec(avg(opp))} %.</p></div>
-      <div class="card"><details><summary>Wie wird das berechnet?</summary><div>Für jeden deiner Züge vergleicht die App deine Gewinnchance vorher und nachher. Wer nichts verliert, bekommt 100, ein grober Patzer drückt den Wert stark nach unten. Pro Partie wird gemittelt, ähnlich wie bei Lichess. Die Zahlen liegen in der Nähe von chess.com, sind aber nicht identisch, weil chess.com seine Formel nicht veröffentlicht und tiefer rechnet.</div></details>
-      <details><summary>Was ist die Trendlinie?</summary><div>Die gestrichelte Linie ist eine lineare Regression über alle Partien im gewählten Zeitraum. Sie zeigt, ob es insgesamt bergauf oder bergab geht, unabhängig von einzelnen Ausreißern. Die grüne Linie ist der Schnitt über die jeweils letzten fünf Partien.</div></details></div>`,
-      ()=>trendChart('chA',sr.acc,sr.lab,{}));
-  }else if(k==='rating'){
-    const rs=ratingSeries();
-    openSheet('Wertung Rapid',`<div class="card">${LEG(true)}<div class="fig"><svg id="chR"></svg></div><p>${trendHTML(rs.map(p=>p.r),'Punkte',0,true)}</p><p class="mute">Jeder Punkt der Linie ist eine Rapid-Partie aus ${periodName()}. Rot gestrichelt ist dein Ziel.</p></div>`,
-      ()=>trendChart('chR',rs.map(p=>p.r),rs.map(p=>fmtDate(p.t)),{raw:true,ref:1000,refL:'1000'}));
-  }else if(k==='blunder'){
-    openSheet('Patzer pro Partie',`<div class="card">${LEG(false)}<div class="fig"><svg id="chB"></svg></div><p>${trendHTML(sr.blun,'Patzer pro Partie',1,false)}</p></div>
-      <div class="card"><h3 style="margin-top:0">Was zählt als Patzer?</h3><p>Ein <b>Patzer</b> kostet dich mindestens 15 Prozentpunkte Gewinnchance, typisch ist eine eingestellte Figur. Ein <b>Fehler</b> kostet 10 bis 15 Prozentpunkte, etwa ein verlorener Bauer. Kleinere Ungenauigkeiten zählen nicht.</p>
-      <details><summary>Was wird nicht gezählt?</summary><div>Die ersten beiden Züge jeder Partie und rein positionelle Abweichungen in der Eröffnung, also zum Beispiel 1.b3 statt 1.e4. Jeden Verdachtsfall rechnet die App ein zweites Mal tiefer nach.</div></details></div>`,
-      ()=>trendChart('chB',sr.blun,sr.lab,{dp:1}));
-  }else if(k==='cats'){
+  if(k==='cats'){
     openSheet('Fehlerarten',`<div class="card">${bars(st.cats.map(c=>({l:CAT[c].n,v:st.catN[c],top:1})),r=>r.v)}</div>
-      <div class="card">${st.cats.map(c=>`<details><summary>${esc(CAT[c].n)}</summary><div>${esc(CAT[c].d)}${TRAIN_CATS.includes(c)?` <a href="#" data-c="${c}">Diese Aufgaben trainieren</a>`:''}</div></details>`).join('')}</div>`,
-      (el,close)=>el.querySelectorAll('a[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();close();T.filter=a.dataset.c;T.mode='pz';resetRound();show('train')}));
+      <div class="card">${st.cats.map(c=>`<details><summary>${esc(CAT[c].n)}</summary><div>${esc(CAT[c].d)}</div></details>`).join('')}</div>`);
   }else if(k==='result'){
     const ln=Object.entries(st.lossBy).sort((a,b)=>b[1]-a[1]), wn=Object.entries(st.winBy).sort((a,b)=>b[1]-a[1]);
-    const wName={resigned:'Gegner gab auf',checkmated:'Matt gesetzt',timeout:'Gegner auf Zeit',abandoned:'Gegner verließ die Partie'};
-    openSheet('Bilanz',`<div class="card"><p>${st.W} Siege, ${st.D} Remis und ${st.L} Niederlagen in ${periodName()}.</p>
-      <h3>So hast du verloren</h3>${ln.length?bars(ln.map(([r,n])=>({l:lossName[r]||r,v:n})),r=>r.v):'<p class="mute">Keine Niederlagen.</p>'}
-      <h3>So hast du gewonnen</h3>${wn.length?bars(wn.map(([r,n])=>({l:wName[r]||r,v:n})),r=>r.v):'<p class="mute">Keine Siege.</p>'}</div>`);
+    const wName={resigned:'Gegner gab auf',checkmated:'Matt gesetzt',timeout:'Gegner auf Zeit',abandoned:'Gegner hat verlassen'};
+    openSheet('Bilanz',`<div class="card"><h3 style="margin-top:0">Niederlagen</h3>${ln.length?bars(ln.map(([r,n])=>({l:lossName[r]||r,v:n})),r=>r.v):'<p class="mute">Keine.</p>'}
+      <h3>Siege</h3>${wn.length?bars(wn.map(([r,n])=>({l:wName[r]||r,v:n})),r=>r.v):'<p class="mute">Keine.</p>'}</div>`);
   }else if(k==='tempo'){
     const hasty=fastShareErr>fastShareMoves*1.3&&fastShareErr>=0.2;
-    openSheet('Schnell gezogen',`<div class="card"><p>${pct(fastShareErr)} deiner Patzer und Fehler hast du in weniger als fünf Sekunden gezogen. Insgesamt ziehst du ${pct(fastShareMoves)} deiner Züge so schnell.</p><p>${hasty?'Die schnellen Züge sind also überdurchschnittlich oft die teuren. Langsamer spielen bringt dir wahrscheinlich mehr als neue Taktikmuster.':'Die Fehler entstehen also nicht vor allem durch Hektik, sondern auch bei Zügen, über die du nachgedacht hast. Dann fehlt eher ein fester Ablauf, worauf du vor dem Zug schaust.'}</p></div>${checklist}`);
+    openSheet('Schnell gezogen',`<div class="card"><p>${pct(fastShareErr)} deiner Patzer und Fehler fielen in unter fünf Sekunden, bei allen Zügen sind es ${pct(fastShareMoves)}.</p><p class="mute">${hasty?'Schnelle Züge sind bei dir überdurchschnittlich oft die teuren. Langsamer spielen lohnt sich.':'Die Fehler hängen bei dir kaum am Tempo.'}</p></div>`);
   }else if(k==='thrown'){
-    openSheet('Gewinn verschenkt',`<div class="card"><p>In diesen Partien standest du laut Engine mindestens drei Bauern besser und hast trotzdem nicht gewonnen.</p>
-      <table class="tbl"><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th><th></th></tr>${st.thrown.map(g=>`<tr><td>${fmtDate(g.end)}</td><td>${esc(g.opp)}</td><td>${g.score===.5?'Remis':'verloren'}</td><td class="n"><a href="${esc(g.url)}" target="_blank" rel="noopener">ansehen</a></td></tr>`).join('')}</table>
-      <details><summary>Woran liegt das meistens?</summary><div>Wer vorne liegt, wird oft nachlässig, sucht das schnelle Matt und übersieht Gegendrohungen. Mit Material mehr gilt: tauschen, sichere Züge spielen, Bauern nach vorne bringen.</div></details></div>`);
+    openSheet('Gewinn verschenkt',`<div class="card"><p class="mute">Partien, in denen du mindestens drei Bauern besser standest und nicht gewonnen hast.</p>
+      <table class="tbl"><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th><th></th></tr>${st.thrown.map(g=>`<tr><td>${fmtDate(g.end)}</td><td>${esc(g.opp)}</td><td>${g.score===.5?'Remis':'verloren'}</td><td class="n"><a href="${esc(g.url)}" target="_blank" rel="noopener">ansehen</a></td></tr>`).join('')}</table></div>`);
   }else if(k==='phase'){
-    openSheet('Wann deine Fehler passieren',`<div class="card">${bars(['Eröffnung','Mittelspiel','Endspiel'].map(p=>({l:p,v:st.phase[p]||0})),r=>r.v)}<p class="mute">Eröffnung heißt bis Zug 10, Endspiel heißt, dass nur noch wenige Figuren auf dem Brett stehen.</p></div>`);
+    openSheet('Fehler nach Phase',`<div class="card">${bars(['Eröffnung','Mittelspiel','Endspiel'].map(p=>({l:p,v:st.phase[p]||0})),r=>r.v)}<p class="mute">Eröffnung bis Zug 10, Endspiel bei wenig Figuren auf dem Brett.</p></div>`);
   }else if(k==='tilt'){
     const t=P.tilt;
     openSheet('Nach Niederlagen',`<div class="card">${bars([{l:'Nach einer Niederlage',v:t.L||0,n:t.nL},{l:'Nach einem Sieg',v:t.W||0,n:t.nW}],r=>r.n?pct(r.v):'–')}
-      <p class="mute">Gezählt sind Partien, die du höchstens anderthalb Stunden nach der vorherigen beendet hast (${t.nL} nach Niederlagen, ${t.nW} nach Siegen).</p>
-      <p>${t.nL>=3&&t.nW>=3?(t.L<t.W-0.1?'Nach Niederlagen spielst du deutlich schlechter. Das ist klassischer Tilt: Eine kurze Pause oder ein Puzzle zwischen den Partien hilft meist mehr als die schnelle Revanche.':'Niederlagen ziehen dich kaum runter, die direkte nächste Partie läuft ähnlich wie sonst.'):'Für eine Aussage brauchst du ein paar mehr direkte Folgepartien im Zeitraum.'}</p></div>`);
+      <p class="mute">Punkte in der direkt folgenden Partie, wenn sie innerhalb von 90 Minuten begann (${t.nL} bzw. ${t.nW} Partien).</p></div>`);
   }else if(k==='time'){
-    openSheet('Tageszeit',`<div class="card">${bars(P.time.map(t=>({l:t.l,v:t.s||0,n:t.n})),r=>r.n?pct(r.v):'–')}<p class="mute">Punkte nach Uhrzeit des Partieendes. Morgens heißt 5 bis 12 Uhr, mittags 12 bis 17, abends 17 bis 22, nachts danach. ${P.time.map(t=>`${t.l} ${t.n}`).join(', ')} Partien.</p></div>`);
+    openSheet('Tageszeit',`<div class="card">${bars(P.time.map(t=>({l:`${t.l} (${t.n})`,v:t.s||0,n:t.n})),r=>r.n?pct(r.v):'–')}<p class="mute">Morgens 5 bis 12 Uhr, mittags bis 17, abends bis 22, danach nachts.</p></div>`);
   }else if(k==='color'){
-    openSheet('Weiß und Schwarz',`<div class="card"><table class="tbl"><tr><th>Farbe</th><th class="n">Partien</th><th class="n">Punkte</th><th class="n">Genauigkeit</th></tr>${P.col.map(c=>`<tr><td>${c.c==='w'?'Weiß':'Schwarz'}</td><td class="n">${c.n}</td><td class="n">${c.n?pct(c.s):'–'}</td><td class="n">${c.acc!=null?dec(c.acc)+' %':'–'}</td></tr>`).join('')}</table>
-      <details><summary>Wie lese ich das?</summary><div>„Punkte“ heißt: Sieg zählt 1, Remis ½, Niederlage 0, umgerechnet in Prozent. Ein Unterschied von mehr als zehn Prozentpunkten zwischen den Farben ist ein Hinweis, dass eine deiner Eröffnungen nicht passt.</div></details></div>`);
+    openSheet('Weiß und Schwarz',`<div class="card"><table class="tbl"><tr><th>Farbe</th><th class="n">Partien</th><th class="n">Punkte</th><th class="n">Genauigkeit</th></tr>${P.col.map(c=>`<tr><td>${c.c==='w'?'Weiß':'Schwarz'}</td><td class="n">${c.n}</td><td class="n">${c.n?pct(c.s):'–'}</td><td class="n">${c.acc!=null?dec(c.acc)+' %':'–'}</td></tr>`).join('')}</table></div>`);
   }else if(k==='opp'){
-    openSheet('Gegnerstärke',`<div class="card">${bars(P.opp.map(o=>({l:o.l,v:o.s||0,n:o.n})),r=>r.n?pct(r.v):'–')}<p class="mute">Stärker heißt mindestens 50 Punkte über dir, schwächer mindestens 50 darunter. ${P.opp.map(o=>`${o.l}: ${o.n}`).join(', ')} Partien.</p></div>`);
+    openSheet('Gegnerstärke',`<div class="card">${bars(P.opp.map(o=>({l:`${o.l} (${o.n})`,v:o.s||0,n:o.n})),r=>r.n?pct(r.v):'–')}<p class="mute">Stärker heißt mindestens 50 Punkte über dir.</p></div>`);
   }else if(k==='clock'){
-    openSheet('Uhr',`<div class="card"><p>${st.timeouts===1?'Eine Partie':st.timeouts+' Partien'} hast du auf Zeit verloren. ${st.lowClkErr} Patzer und Fehler passierten mit weniger als einer Minute auf der Uhr.</p><p class="mute">Wenn hier wenig steht, ist die Uhr nicht dein Problem. Dann darfst du dir ruhig mehr Zeit pro Zug nehmen.</p></div>`);
+    openSheet('Uhr',`<div class="card"><p>${st.timeouts} Niederlagen auf Zeit, ${st.lowClkErr} Patzer und Fehler mit weniger als einer Minute Restzeit.</p></div>`);
   }else if(k==='open'){
     const op=openingStats();
     const tbl=col=>`<table class="tbl"><tr><th>Eröffnung</th><th class="n">Partien</th><th class="n">Punkte</th><th class="n">nach Zug 10</th></tr>${op.list.filter(r=>r.col===col).slice(0,8).map(r=>{const e=r.ev.length?avg(r.ev):null;return `<tr><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${pct(r.s/r.n)}</td><td class="n">${e==null?'–':fmtEv(e)}</td></tr>`}).join('')}</table>`;
-    const ftbl=(col,lab)=>`<table class="tbl"><tr><th>${lab}</th><th class="n">Partien</th><th class="n">Punkte</th></tr>${Object.entries(op.first[col]).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([k,v])=>`<tr><td>${esc(col==='w'?'1.'+k:'1.'+k.replace(' ',' … '))}</td><td class="n">${v.n}</td><td class="n">${pct(v.s/v.n)}</td></tr>`).join('')}</table>`;
-    openSheet('Eröffnungen',`<div class="card"><h3 style="margin-top:0">Mit Weiß</h3>${tbl('w')}${ftbl('w','Dein erster Zug')}</div>
-      <div class="card"><h3 style="margin-top:0">Mit Schwarz</h3>${tbl('b')}${ftbl('b','Sein Zug und deine Antwort')}</div>
-      <div class="card"><details><summary>Wie lese ich das?</summary><div>„Punkte“ heißt: Sieg zählt 1, Remis ½, Niederlage 0, in Prozent. „Nach Zug 10“ ist die Engine-Bewertung aus deiner Sicht, +1,0 heißt einen Bauern besser. Unter 1000 entscheidet die Eröffnung selten die Partie, wichtig ist nur, dass du nach zehn Zügen nicht schon klar schlechter stehst.</div></details></div>`);
-  }else if(k==='train'){
-    const byC={};S.log.forEach(x=>{byC[x.c]=byC[x.c]||{n:0,ok:0};byC[x.c].n++;if(x.ok)byC[x.c].ok++});
-    openSheet('Training',`<div class="card"><p>${S.log.length} Aufgaben gelöst, davon ${S.log.filter(x=>x.ok).length} im ersten Versuch. Gelöste Aufgaben kommen nach 1, 2, 4, 8 und mehr Tagen wieder.</p>${Object.keys(byC).length?bars(Object.keys(byC).filter(c=>CAT[c]).map(c=>({l:CAT[c].n,v:byC[c].ok/byC[c].n})),r=>pct(r.v)):''}<div class="btns"><button class="btn" id="goT">Zum Training</button></div></div>`,(el,c)=>toTrain(el,c,null));
+    openSheet('Eröffnungen',`<div class="card"><h3 style="margin-top:0">Mit Weiß</h3>${tbl('w')}<h3>Mit Schwarz</h3>${tbl('b')}<p class="mute">Punkte: Sieg 1, Remis ½, Niederlage 0. „Nach Zug 10“ ist die Engine-Bewertung aus deiner Sicht in Bauern.</p></div>`);
   }
 }
 
@@ -2505,20 +2507,20 @@ function boardHTML(fen,orient,o={}){
     if(o.sel===sq)cls.push('sel');
     if(o.ok===sq)cls.push('ok');
     if(o.tg&&o.tg[sq]!==undefined)cls.push('tgt',o.tg[sq]?'cap':'');
-    let inner=p?`<span class="pc ${p===p.toUpperCase()?'w':'b'}">${GLYPH[p.toLowerCase()]}&#xFE0E;</span>`:'';
+    let inner=p?`<i class="pc ${(p===p.toUpperCase()?'w':'b')+p.toUpperCase()}"></i>`:'';
     if(vf===0)inner+=`<span class="coord r">${8-r}</span>`;
     if(vr===7)inner+=`<span class="coord f">${'abcdefgh'[f]}</span>`;
     h+=`<div class="${cls.join(' ')}" data-sq="${sq}">${inner}</div>`;
   }
   const xy=s=>{let f='abcdefgh'.indexOf(s[0]),r=8-+s[1];if(orient==='b'){f=7-f;r=7-r}return [f+.5,r+.5]};
-  const col={g:'rgba(64,140,80,.88)',r:'rgba(192,80,60,.85)',o:'rgba(214,140,30,.9)',b:'rgba(50,110,190,.85)'};
+  const col={g:'rgba(70,150,85,.85)',r:'rgba(200,85,62,.85)',o:'rgba(222,150,40,.9)',b:'rgba(60,120,200,.85)'};
   let svg='<svg class="arrows" viewBox="0 0 8 8"><defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
   for(const a of o.arrows||[]){
     if(!a.u)continue;const [x1,y1]=xy(a.u.slice(0,2)),[x2,y2]=xy(a.u.slice(2,4));
     const L=Math.hypot(x2-x1,y2-y1),k=(L-.35)/L;
-    svg+=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="${col[a.c]}" stroke-width=".17" stroke-linecap="round" marker-end="url(#ah${a.c})"/>`;
+    svg+=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="${col[a.c]}" stroke-width=".16" stroke-linecap="round" marker-end="url(#ah${a.c})"/>`;
   }
-  return `<div class="board" id="bd">${h}${svg}</svg></div>`;
+  return `<div class="board" id="${o.id||'bd'}">${h}${svg}</svg></div>`;
 }
 
 /* ---------- Erklärungen ---------- */
@@ -2560,8 +2562,8 @@ function explainBest(p){
   return s;
 }
 
-/* ---------- Training ---------- */
-const T={mode:'pz',filter:'alle',queue:null,cur:null,qc:null};
+/* ---------- Üben ---------- */
+const T={mode:'hub',filter:'alle',queue:null,cur:null,qc:null,theme:'fork',diff:'easier',tp:null,op:null,les:null};
 function resetRound(){T.queue=null;T.cur=null;T.roundDone=false}
 function allPuzzles(){
   const st=stats();const rank={};st.cats.forEach((c,i)=>rank[c]=i);
@@ -2573,24 +2575,201 @@ function buildQueue(){
     .sort((a,b)=>a.rank-b.rank||b.d-a.d);
   T.dueAll=due.length;T.queue=due.slice(0,15);T.size=T.queue.length;T.solved=0;T.ok=0;
 }
+const MODES=[
+  {id:'pz',t:'Eigene Fehler',d:'Stellungen aus deinen Partien, in denen du danebengegriffen hast'},
+  {id:'tac',t:'Taktik',d:'Aufgaben von Lichess, sortiert nach Motiv'},
+  {id:'qc',t:'Schnellcheck',d:'Sicher oder Patzer? Züge aus deinen Partien einschätzen'},
+  {id:'op',t:'Eröffnungen',d:'Stellungen, die in deinen Partien oft vorkommen'},
+  {id:'les',t:'Lektionen',d:'Kurz erklärt, wie man die häufigsten Fehler vermeidet'}
+];
+function mhead(title){return `<div class="mhead"><button class="back" id="back" aria-label="Zurück">‹</button><h2>${esc(title)}</h2></div>`}
+function bindBack(){const b=$('#back');if(b)b.onclick=()=>{T.mode='hub';T.cur=null;renderTrain()}}
 function renderTrain(){
   const el=$('#v-train');
-  const seg=`<div class="seg2"><button data-m="pz" class="${T.mode==='pz'?'on':''}">Aufgaben</button><button data-m="qc" class="${T.mode==='qc'?'on':''}">Schnellcheck</button></div>`;
-  const bindSeg=()=>el.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{T.mode=b.dataset.m;renderTrain()});
-  if(T.mode==='qc'){renderQC(el,seg);bindSeg();return}
+  if(!Object.keys(S.games).length&&T.mode!=='les'&&T.mode!=='tac'){T.mode=T.mode==='hub'?'hub':T.mode}
+  if(T.mode==='hub'){
+    const {top,due}=Object.keys(S.games).length?recommend():{top:null,due:0};
+    const opN=openingPositions().length, th=THEMES.find(t=>t.cats.includes(top));
+    const badge={pz:due?`${due} fällig`:'',tac:th?th.n:'',qc:'',op:opN?`${opN} Stellungen`:'',les:`${LESSONS.length}`};
+    el.innerHTML=`<div class="list modes">${MODES.map(m=>`<button class="row mode" data-m="${m.id}"><span><b>${m.t}</b><small>${m.d}</small></span><em>${badge[m.id]}</em><i>›</i></button>`).join('')}</div>
+      <details class="card bc"><summary>Blunder-Check vor jedem Zug</summary><div>Was greift sein letzter Zug an? Was kann er nach meinem Zug schlagen oder mit Schach beantworten? Ist das Feld, auf das ich ziehe, gedeckt?</div></details>`;
+    el.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{T.mode=b.dataset.m;if(T.mode==='pz'){resetRound()}if(T.mode==='tac'&&top&&!T.themeSet){T.theme=th?th.id:'fork'}if(T.mode==='les')T.les=null;renderTrain()});
+    return;
+  }
+  if(T.mode==='qc'){renderQC(el,mhead('Schnellcheck'));bindBack();return}
+  if(T.mode==='tac'){renderTac(el);return}
+  if(T.mode==='op'){renderOp(el);return}
+  if(T.mode==='les'){renderLes(el);return}
+  const head=mhead('Eigene Fehler');
   const {st,list}=allPuzzles();
-  if(!list.length){el.innerHTML=seg+`<div class="card"><h2>Noch keine Aufgaben</h2><p class="mute">Sobald die ersten Partien analysiert sind, entstehen hier Aufgaben aus deinen eigenen Fehlern.</p></div>`;bindSeg();return}
+  if(!list.length){el.innerHTML=head+`<div class="card"><p class="mute">Sobald Partien ausgewertet sind, entstehen hier Aufgaben aus deinen Fehlern.</p></div>`;bindBack();return}
   if(!T.cur&&!T.roundDone){buildQueue();nextPuzzle()}
   const p=T.cur;
   const cnt={};list.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);
   const nAll=list.filter(x=>TRAIN_CATS.includes(x.cat)).length;
   const chips=`<div class="chips">${['alle',...st.cats.filter(c=>c!=='stellung'),...(cnt.stellung?['stellung']:[])].map(c=>`<button class="chip${T.filter===c?' on':''}" data-f="${c}">${c==='alle'?'Alle':esc(CAT[c].n)} ${c==='alle'?nAll:cnt[c]||0}</button>`).join('')}</div>`;
   const bindChips=()=>el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{T.filter=b.dataset.f;resetRound();renderTrain()});
-  if(!p&&T.roundDone){el.innerHTML=seg+chips+`<div class="card"><h2>Runde geschafft</h2><p>${T.ok} von ${T.solved} Aufgaben im ersten Versuch gelöst.${T.dueAll>T.size?` Es warten noch ${T.dueAll-T.size} weitere.`:''}</p><div class="btns"><button class="btn" id="again">Noch eine Runde</button></div></div>`;bindSeg();bindChips();$('#again').onclick=()=>{resetRound();renderTrain()};return}
-  if(!p){el.innerHTML=seg+chips+`<div class="card"><h2>Für heute alles erledigt</h2><p class="mute">Gelöste Aufgaben kommen nach 1, 2, 4 und mehr Tagen wieder. Spiel ein paar Partien, dann gibt es neuen Stoff. Oder probier den Schnellcheck.</p></div>`;bindSeg();bindChips();return}
-  el.innerHTML=seg+chips+`<div class="trainwrap"><div id="bdw">${boardHTML(p.view.fen,p.col,p.view)}</div><div class="card" id="panel"></div></div>`;
-  bindSeg();bindChips();panel();bindBoard();
+  if(!p&&T.roundDone){el.innerHTML=head+chips+`<div class="card"><h2>Runde geschafft</h2><p>${T.ok} von ${T.solved} im ersten Versuch gelöst.${T.dueAll>T.size?` ${T.dueAll-T.size} weitere warten.`:''}</p><div class="btns"><button class="btn" id="again">Nächste Runde</button></div></div>`;bindBack();bindChips();$('#again').onclick=()=>{resetRound();renderTrain()};return}
+  if(!p){el.innerHTML=head+chips+`<div class="card"><p>Alles erledigt. Gelöste Stellungen kommen nach 1, 2, 4 und mehr Tagen wieder.</p></div>`;bindBack();bindChips();return}
+  el.innerHTML=head+chips+`<div class="trainwrap"><div id="bdw">${boardHTML(p.view.fen,p.col,p.view)}</div><div class="card" id="panel"></div></div>`;
+  bindBack();bindChips();panel();bindBoard();
 }
+
+/* ---------- Taktik (Lichess-Puzzles) ---------- */
+const THEMES=[
+  {id:'hangingPiece',n:'Hängende Figur',cats:['hingestellt','chance']},
+  {id:'fork',n:'Gabel',cats:['taktik']},
+  {id:'defensiveMove',n:'Verteidigen',cats:['drohung']},
+  {id:'capturingDefender',n:'Verteidiger schlagen',cats:['deckung']},
+  {id:'mateIn1',n:'Matt in 1',cats:['matt']},
+  {id:'mateIn2',n:'Matt in 2',cats:[]},
+  {id:'backRankMate',n:'Grundreihe',cats:[]},
+  {id:'pin',n:'Fesselung',cats:[]},
+  {id:'skewer',n:'Spieß',cats:[]},
+  {id:'discoveredAttack',n:'Abzug',cats:[]}
+];
+async function fetchPuzzle(){
+  const u=`https://lichess.org/api/puzzle/next?angle=${T.theme}&difficulty=${T.diff}`;
+  let r;try{r=await fetch(u,{headers:{Accept:'application/json'}})}catch(e){throw new Error('net')}
+  if(!r.ok)throw new Error('http '+r.status);
+  const j=await r.json();
+  const c=new Chess();const sans=String(j.game.pgn).split(/\s+/).map(x=>x.replace(/^\d+\.+/,'')).filter(Boolean);
+  const upto=j.puzzle.initialPly+1;let last=null;
+  for(const s of sans.slice(0,upto)){last=c.move(s,{sloppy:true});if(!last)break}
+  return {id:j.puzzle.id,rating:j.puzzle.rating,themes:j.puzzle.themes||[],fen:c.fen(),col:c.turn(),sol:j.puzzle.solution,i:0,last:last?last.from+last.to:null,view:{fen:c.fen(),hl:last?[last.from,last.to]:[]},first:true,done:false,msg:''};
+}
+async function renderTac(el){
+  const chips=`<div class="chips">${THEMES.map(t=>`<button class="chip${T.theme===t.id?' on':''}" data-t="${t.id}">${t.n}</button>`).join('')}</div>`;
+  const diff=`<div class="seg3">${[['easiest','Leicht'],['easier','Mittel'],['normal','Schwer']].map(([d,l])=>`<button data-d="${d}" class="${T.diff===d?'on':''}">${l}</button>`).join('')}</div>`;
+  const tp=T.tp;
+  el.innerHTML=mhead('Taktik')+chips+diff+(tp&&!tp.err?`<div class="trainwrap"><div id="tbw">${boardHTML(tp.view.fen,tp.col,{...tp.view,id:'tbd'})}</div><div class="card" id="tpanel"></div></div>`:`<div class="card" id="tpanel"><p class="mute">${tp&&tp.err?tp.err:'Lade Aufgabe …'}</p></div>`);
+  bindBack();
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{T.theme=b.dataset.t;T.themeSet=true;T.tp=null;renderTac(el)});
+  el.querySelectorAll('.seg3 button').forEach(b=>b.onclick=()=>{T.diff=b.dataset.d;T.tp=null;renderTac(el)});
+  if(!tp){
+    try{T.tp=await fetchPuzzle()}catch(e){T.tp={err:'Die Aufgaben kommen von lichess.org und konnten gerade nicht geladen werden. Prüf die Internetverbindung und versuch es gleich nochmal.'}}
+    if(T.mode==='tac')renderTac(el);return;
+  }
+  if(tp.err)return;
+  tpanel();
+  $('#tbd').onclick=e=>{const s=e.target.closest('.sq');if(s)tacClick(s.dataset.sq)};
+}
+function tpanel(){
+  const tp=T.tp,el=$('#tpanel');if(!el)return;
+  const th=THEMES.find(t=>t.id===T.theme);
+  el.innerHTML=`<div class="tinfo">${esc(th?th.n:'')} · Wertung ${tp.rating}</div>
+    <div class="prompt">${tp.done?(tp.first?'<b>Gelöst.</b>':'<b>Gelöst</b>, mit Hilfe.'):`${tp.col==='w'?'Weiß':'Schwarz'} am Zug. Finde die beste Fortsetzung.`}</div><div id="tmsg">${tp.msg||''}</div>
+    <div class="btns">${tp.done?'<button class="btn" id="tnx">Nächste Aufgabe</button>':'<button class="btn sec" id="thint">Tipp</button><button class="btn sec" id="tsol">Lösung</button>'}</div>
+    <p class="mute" style="margin-top:10px">Aufgabe von <a href="https://lichess.org/training/${esc(tp.id)}" target="_blank" rel="noopener">lichess.org</a></p>`;
+  if($('#tnx'))$('#tnx').onclick=()=>{T.tp=null;renderTrain()};
+  if($('#thint'))$('#thint').onclick=()=>{tp.first=false;tp.view.ok=tp.sol[tp.i].slice(0,2);tp.msg='<p class="mute">Diese Figur zieht.</p>';tRefresh()};
+  if($('#tsol'))$('#tsol').onclick=()=>{tp.first=false;tp.view.arrows=[{u:tp.sol[tp.i],c:'g'}];tp.msg='<p class="mute">Der grüne Pfeil zeigt den Zug. Spiel ihn nach.</p>';tRefresh()};
+}
+function tRefresh(){const tp=T.tp;$('#tbw').innerHTML=boardHTML(tp.view.fen,tp.col,{...tp.view,id:'tbd'});$('#tbd').onclick=e=>{const s=e.target.closest('.sq');if(s)tacClick(s.dataset.sq)};tpanel()}
+function tacClick(sq){
+  const tp=T.tp;if(!tp||tp.done||tp.busy)return;
+  const c=new Chess(tp.view.fen);const pc=c.get(sq);
+  if(tp.view.sel&&tp.view.tg&&tp.view.tg[sq]!==undefined){
+    const m=c.move({from:tp.view.sel,to:sq,promotion:'q'});tp.view.sel=null;tp.view.tg=null;if(!m){tRefresh();return}
+    const u=m.from+m.to+(m.promotion&&tp.sol[tp.i].length>4?m.promotion:'');
+    if(u===tp.sol[tp.i]||c.in_checkmate()){
+      tp.view.fen=c.fen();tp.view.hl=[m.from,m.to];tp.view.arrows=[];tp.view.ok=null;tp.i++;tp.msg='';
+      if(tp.i>=tp.sol.length||c.in_checkmate()){tp.done=true;S.tlog=S.tlog||[];S.tlog.push({t:Date.now(),ok:tp.first,th:T.theme});bump();tRefresh();return}
+      tp.busy=true;tRefresh();
+      setTimeout(()=>{const c2=new Chess(tp.view.fen);const r=uciMove(c2,tp.sol[tp.i]);tp.i++;if(r){tp.view.fen=c2.fen();tp.view.hl=[r.from,r.to]}tp.busy=false;tRefresh()},450);
+    }else{
+      tp.first=false;tp.msg=`<p class="bad-t">${esc(m.san)} ist es nicht. Versuch es nochmal.</p>`;tRefresh();
+    }
+    return;
+  }
+  if(pc&&pc.color===tp.col){const tg={};c.moves({square:sq,verbose:true}).forEach(x=>tg[x.to]=!!x.captured);tp.view.sel=sq;tp.view.tg=tg;tRefresh()}
+  else{tp.view.sel=null;tp.view.tg=null;tRefresh()}
+}
+
+/* ---------- Eröffnungen ---------- */
+let _opCache=null,_opKey='';
+function openingPositions(){
+  const key=Object.keys(S.games).length+'|'+S.user;if(_opCache&&_opKey===key)return _opCache;
+  const map={};
+  for(const g of Object.values(S.games)){
+    const {fens,mv}=replay(g.pgn);
+    for(let k=g.col==='w'?0:1;k<Math.min(mv.length,16);k+=2){
+      const key=fens[k].split(' ').slice(0,4).join(' ');
+      const e=map[key]||(map[key]={fen:fens[k],n:0,mv:{},last:k>0?mv[k-1].from+mv[k-1].to:null,lastSan:k>0?mv[k-1].san:'',ply:k});
+      e.n++;const s=mv[k].san;(e.mv[s]=e.mv[s]||{n:0,s:0,u:mv[k].from+mv[k].to}).n++;e.mv[s].s+=g.score;
+    }
+  }
+  _opCache=Object.values(map).filter(e=>e.n>=2).sort((a,b)=>b.n-a.n);_opKey=key;return _opCache;
+}
+function newOp(){
+  const all=openingPositions().slice(0,24);
+  T.op={list:all.slice().sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0,cur:null};
+}
+function renderOp(el){
+  if(!T.op)newOp();
+  const q=T.op;
+  if(!q.list.length){el.innerHTML=mhead('Eröffnungen')+`<div class="card"><p class="mute">Noch zu wenige Partien. Sobald sich Stellungen aus deinen Eröffnungen wiederholen, kannst du sie hier üben.</p></div>`;bindBack();return}
+  if(q.i>=q.list.length){el.innerHTML=mhead('Eröffnungen')+`<div class="card"><h2>${q.ok} von ${q.list.length} solide gespielt</h2><div class="btns"><button class="btn" id="opn">Neue Runde</button></div></div>`;bindBack();$('#opn').onclick=()=>{newOp();renderTrain()};return}
+  const e=q.list[q.i];
+  if(!q.cur||q.cur.e!==e)q.cur={e,view:{fen:e.fen,hl:e.last?[e.last.slice(0,2),e.last.slice(2,4)]:[]},done:false,res:''};
+  const c=q.cur,col=e.fen.split(' ')[1];
+  el.innerHTML=mhead('Eröffnungen')+`<div class="trainwrap"><div id="obw">${boardHTML(c.view.fen,col,{...c.view,id:'obd'})}</div><div class="card">
+    <div class="tinfo">Stellung ${q.i+1} von ${q.list.length} · ${e.n}× in deinen Partien</div>
+    <div class="prompt">${e.lastSan?`Nach <b>${esc(e.lastSan)}</b>: `:''}Was spielst du hier?</div><div id="ores">${c.res}</div>
+    ${c.done?'<div class="btns"><button class="btn" id="onx">Weiter</button></div>':''}</div></div>`;
+  bindBack();
+  $('#obd').onclick=ev=>{const s=ev.target.closest('.sq');if(s)opClick(s.dataset.sq)};
+  if($('#onx'))$('#onx').onclick=()=>{q.i++;q.cur=null;renderTrain()};
+}
+async function opClick(sq){
+  const q=T.op,c=q.cur,e=c.e;if(c.done||c.busy)return;
+  const ch=new Chess(e.fen),col=e.fen.split(' ')[1],pc=ch.get(sq);
+  const rr=()=>{$('#obw').innerHTML=boardHTML(c.view.fen,col,{...c.view,id:'obd'});$('#obd').onclick=ev=>{const s=ev.target.closest('.sq');if(s)opClick(s.dataset.sq)}};
+  if(c.view.sel&&c.view.tg&&c.view.tg[sq]!==undefined){
+    const m=ch.move({from:c.view.sel,to:sq,promotion:'q'});c.view.sel=null;c.view.tg=null;if(!m){rr();return}
+    c.view.fen=ch.fen();c.view.hl=[m.from,m.to];c.busy=true;rr();$('#ores').innerHTML='<p class="mute">Prüfe …</p>';
+    const u=m.from+m.to;
+    const mine=await engine().eval(e.fen,12,[u]), best=await engine().eval(e.fen,12);
+    const loss=Math.max(0,(wc(best.cp)-wc(mine.cp))*50);
+    const bc=new Chess(e.fen);const bm=uciMove(bc,best.best);
+    const g=loss<=3?{c:'good',t:'Sehr gut'}:loss<=7?{c:'good',t:'Solide'}:loss<=12?{c:'ok',t:'Spielbar'}:{c:'no',t:'Ungenau'};
+    if(g.c==='good')q.ok++;
+    const hist=Object.entries(e.mv).sort((a,b)=>b[1].n-a[1].n).map(([s,v])=>`${esc(s)} ${v.n}× (${pct(v.s/v.n)})`).join(', ');
+    c.res=`<div class="grade ${g.c}"><span class="dot"></span><span><b>${g.t}</b><br>${u===best.best.slice(0,4)?'Das ist auch der Engine-Zug.':`Die Engine spielt hier <b>${bm?esc(bm.san):'–'}</b>${loss>3?`, dein Zug kostet ${Math.round(loss)} Prozentpunkte Gewinnchance`:''}.`}</span></div><p class="mute">${u===best.best.slice(0,4)?'':'Blau oder rot: dein Zug. Grün: Engine. '}In deinen Partien: ${hist}.</p>`;
+    c.view.fen=e.fen;c.view.hl=[];c.view.arrows=u===best.best.slice(0,4)?[{u,c:'g'}]:[{u,c:g.c==='no'?'r':'b'},{u:best.best,c:'g'}];c.done=true;c.busy=false;bump();
+    S.olog=S.olog||[];S.olog.push({t:Date.now(),ok:g.c==='good'});save();renderTrain();return;
+  }
+  if(pc&&pc.color===col){const tg={};ch.moves({square:sq,verbose:true}).forEach(x=>tg[x.to]=!!x.captured);c.view.sel=sq;c.view.tg=tg;rr()}
+  else{c.view.sel=null;c.view.tg=null;rr()}
+}
+
+/* ---------- Lektionen ---------- */
+const LESSONS=[
+  {id:'check',cat:null,t:'Der Blunder-Check',p:['Die meisten Partien unter 1200 werden nicht durch Strategie entschieden, sondern durch übersehene Schläge. Dagegen hilft eine feste Routine vor jedem Zug, auch wenn er offensichtlich wirkt.','Erstens: Was hat der letzte Zug des Gegners verändert, was greift er jetzt an? Zweitens: Was kann er nach meinem geplanten Zug schlagen, welches Schach hat er? Drittens: Ist das Feld, auf das ich ziehe, gedeckt?'],m:'Erst prüfen, dann ziehen. Gerade bei Zügen, die sich sofort richtig anfühlen.',ex:null},
+  {id:'drohung',cat:'drohung',t:'Drohungen sehen',p:['Jeder Zug des Gegners hat einen Zweck. Bevor du über deinen eigenen Plan nachdenkst, frag dich, was sein letzter Zug will. Oft greift er eine Figur an, und wer das übersieht, verliert sie im nächsten Zug.','Im Beispiel hat Schwarz gerade b5 gespielt. Der Bauer greift den Läufer auf c4 an. Hier kann Weiß den Bauern sogar schlagen, wichtig ist aber, dass der Läufer überhaupt reagiert.'],m:'Sein Zug zuerst, mein Plan danach.',ex:{fen:'r1bqkbnr/p1pp1ppp/2n5/1p2p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq b6 0 4',arrows:[{u:'b5c4',c:'o'},{u:'c4b5',c:'g'}],cap:'Orange: die Drohung. Grün: eine gute Antwort.'}},
+  {id:'hingestellt',cat:'hingestellt',t:'Sichere Felder',p:['Bevor eine Figur zieht, zähl kurz: Wie viele gegnerische Figuren greifen das Zielfeld an, wie viele eigene decken es? Ist das Feld nicht ausreichend gedeckt, geht die Figur verloren.','Im Beispiel schlägt der weiße Läufer auf c7 einen Bauern. Das Feld ist aber von der schwarzen Dame gedeckt, der Läufer geht für einen Bauern verloren.'],m:'Angreifer zählen, Verteidiger zählen, dann ziehen.',ex:{fen:'rnbqkbnr/ppp2ppp/4p3/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 0 3',arrows:[{u:'f4c7',c:'r'},{u:'d8c7',c:'o'}],cap:'Rot: der Fehler. Orange: die Antwort.'}},
+  {id:'deckung',cat:'deckung',t:'Wer deckt wen?',p:['Manche Figuren haben eine Aufgabe: Sie decken eine andere Figur. Zieht so ein Verteidiger weg, steht die gedeckte Figur plötzlich ungeschützt da.','Im Beispiel deckt die weiße Dame den Springer auf d4. Zieht sie nach f3, schlägt Schwarz den Springer einfach.'],m:'Bevor eine Figur zieht: Was hat sie bisher gedeckt?',ex:{fen:'r1bqkb1r/pppp1ppp/2n2n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5',arrows:[{u:'d1f3',c:'r'},{u:'c6d4',c:'o'}],cap:'Rot: die Dame gibt die Deckung auf. Orange: die Folge.'}},
+  {id:'taktik',cat:'taktik',t:'Gabeln',p:['Eine Gabel ist ein Angriff auf zwei Figuren gleichzeitig. Der Gegner kann nur eine retten. Springer sind dafür gefährlich, weil ihre Angriffe schwer zu sehen sind.','Achte besonders auf Felder, von denen ein Springer König und Dame oder König und Turm zugleich angreifen kann. Im Beispiel springt der weiße Springer mit Schach nach c7 und gewinnt danach den Turm.'],m:'Stehen König, Dame oder Turm einen Springersprung auseinander, wird es gefährlich.',ex:{fen:'r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1',arrows:[{u:'b5c7',c:'g'}],cap:'Nc7+ greift König und Turm gleichzeitig an.'}},
+  {id:'matt',cat:'matt',t:'Grundreihenmatt',p:['Ein König hinter drei eigenen Bauern hat keine Fluchtfelder. Ein Turm oder eine Dame auf der Grundreihe setzt dann Matt.','Die einfache Vorsorge ist ein Luftloch, zum Beispiel h3 oder h6, sobald es ruhig ist. Und bevor du einen Turm von der Grundreihe wegziehst, prüf, ob sie danach noch gedeckt ist.'],m:'Kein Fluchtfeld für den König heißt: Grundreihe im Blick behalten.',ex:{fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',arrows:[{u:'a1a8',c:'g'}],cap:'Ra8 ist Matt, der König kommt nicht weg.'}},
+  {id:'chance',cat:'chance',t:'Was hängt beim Gegner?',p:['Der Blunder-Check gilt auch in die andere Richtung. Gegner unter 1000 lassen regelmäßig Figuren ungedeckt stehen. Wer das nicht sieht, verschenkt Punkte.','Frag dich nach jedem gegnerischen Zug: Gibt es eine Figur, die ich schlagen kann, ohne etwas zu verlieren? Prüf vor allem Schläge und Schachs.'],m:'Schläge und Schachs zuerst anschauen, für beide Seiten.',ex:{fen:'4k3/8/8/3b4/8/8/3R4/4K3 w - - 0 1',arrows:[{u:'d2d5',c:'g'}],cap:'Der Läufer auf d5 ist ungedeckt.'}}
+];
+function renderLes(el){
+  if(!T.les){
+    const {top}=Object.keys(S.games).length?recommend():{top:null};
+    el.innerHTML=mhead('Lektionen')+`<div class="list">${LESSONS.map(l=>`<button class="row" data-l="${l.id}"><span>${esc(l.t)}</span><em>${l.cat&&l.cat===top?'dein Schwerpunkt':''}</em><i>›</i></button>`).join('')}</div>`;
+    bindBack();el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{T.les=b.dataset.l;renderTrain()});return;
+  }
+  const l=LESSONS.find(x=>x.id===T.les);
+  const th=THEMES.find(t=>l.cat&&t.cats.includes(l.cat));
+  el.innerHTML=`<div class="mhead"><button class="back" id="lback" aria-label="Zurück">‹</button><h2>${esc(l.t)}</h2></div><div class="lesson">
+    <div class="card">${l.p.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="memo">${esc(l.m)}</div></div>
+    ${l.ex?`<div class="card exb">${boardHTML(l.ex.fen,l.ex.fen.split(' ')[1],{arrows:l.ex.arrows,id:'lbd'})}<p class="mute" style="margin:8px 0 0">${esc(l.ex.cap)}</p></div>`:''}
+    <div class="btns">${l.cat?`<button class="btn" id="lpz">Eigene Fehler dazu</button>`:''}${th?`<button class="btn sec" id="ltac">Taktik: ${esc(th.n)}</button>`:''}</div></div>`;
+  $('#lback').onclick=()=>{T.les=null;renderTrain()};
+  if($('#lpz'))$('#lpz').onclick=()=>{T.mode='pz';T.filter=l.cat;resetRound();renderTrain()};
+  if($('#ltac'))$('#ltac').onclick=()=>{T.mode='tac';T.theme=th.id;T.themeSet=true;T.tp=null;renderTrain()};
+}
+
 function bindBoard(){const b=$('#bd');if(b)b.onclick=e=>{const s=e.target.closest('.sq');if(s)clickSq(s.dataset.sq)}}
 function refreshBoard(){const p=T.cur;$('#bdw').innerHTML=boardHTML(p.view.fen,p.col,p.view);bindBoard()}
 function panel(){
@@ -2709,7 +2888,7 @@ function finish(res){
   if(ok){st.ok++;st.box=Math.min(st.box+1,IV.length-1);st.due=Date.now()+IV[st.box]*DAY-36e5}
   else{st.box=0;st.due=Date.now()+DAY-36e5}
   T.solved++;if(ok)T.ok++;
-  S.pz[p.id]=st;S.log.push({t:Date.now(),ok,c:p.cat});save();
+  S.pz[p.id]=st;S.log.push({t:Date.now(),ok,c:p.cat});save();bump();
   p.gradeHTML=res?`<div class="grade ${res.grade.c}"><span class="dot"></span><span><b>${res.grade.t}${p.first?'':' (im zweiten Anlauf)'}</b><br>${res.extra}</span></div>`
     :`<div class="grade no"><span class="dot"></span><span><b>Lösung</b><br>Der beste Zug war <b>${esc(p.bestSan)}</b>.</span></div>`;
   p.view.fen=p.fen;p.view.sel=null;p.view.tg=null;p.view.hl=[];
@@ -2763,7 +2942,7 @@ function renderQC(el,seg){
     <div class="prompt">Du überlegst <b>${esc(it.san)}</b> (blauer Pfeil). Kannst du das spielen?</div>
     ${q.ans==null?`<div class="qcbtns"><button class="btn sec" id="qs">Sicher</button><button class="btn bad" id="qb">Patzer</button></div>`:res}
     <p class="mute" style="margin-top:10px">Aus deiner Partie gegen ${esc(it.g.opp)} am ${fmtDate(it.g.end)}.</p></div></div>`;
-  const ans=v=>{q.ans=v;const right=v===it.bad;if(right)q.ok++;S.qlog.push({t:Date.now(),ok:right,bad:it.bad});save();renderTrain()};
+  const ans=v=>{q.ans=v;const right=v===it.bad;if(right)q.ok++;S.qlog.push({t:Date.now(),ok:right,bad:it.bad});save();bump();renderTrain()};
   if($('#qs')){$('#qs').onclick=()=>ans(false);$('#qb').onclick=()=>ans(true)}
   if($('#qx'))$('#qx').onclick=()=>{q.i++;q.ans=null;renderTrain()};
 }
@@ -2772,37 +2951,36 @@ function renderQC(el,seg){
 function renderSet(){
   const el=$('#v-set');
   const nG=Object.keys(S.games).length,nA=Object.values(S.games).filter(okA).length;
-  const inp='style="padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;width:100%;max-width:340px;min-height:44px"';
-  el.innerHTML=`<div class="card" style="margin-bottom:10px">
-    <h2>Daten</h2><p class="mute">${nG} Rapid-Partien im Speicher, ${nA} davon analysiert.</p>
-    <p><label class="mute" for="su">chess.com-Name</label><br><input id="su" value="${esc(S.user)}" ${inp}></p>
-    <p class="mute">Den Zeitraum wählst du oben in der Übersicht. Abgeschlossene Monate lädt die App nur einmal und hält sie danach im Speicher, neu geladen wird nur der laufende Monat. Analysiert werden höchstens die ${MAXAN} neuesten Partien im Zeitraum.</p>
-    <p><label class="mute" for="sd">Gründlichkeit</label><br><select id="sd" ${inp}>${[[10,'Schnell'],[11,'Normal'],[13,'Gründlich, deutlich langsamer']].map(([d,l])=>`<option value="${d}" ${d===S.depth?'selected':''}>${l}</option>`).join('')}</select></p>
-    <div class="btns"><button class="btn" id="sl">Neue Partien laden</button></div>
-  </div><div class="card"><h2>Zurücksetzen</h2>
-    <p class="mute">Die Daten liegen nur in diesem Browser, Handy und Rechner haben also jeweils eigene Stände.</p>
-    <div class="btns"><button class="btn sec" id="ra">Analyse neu starten</button><button class="btn sec" id="rt">Trainingsfortschritt löschen</button><button class="btn sec" id="rx">Alles löschen</button></div>
-  </div>`;
-  $('#su').onchange=e=>{const v=e.target.value.trim();if(v&&v.toLowerCase()!==S.user.toLowerCase()){S={user:v,depth:S.depth,days:S.days,monthsDone:{},games:{},an:{},pz:{},log:[],qlog:[]};save();renderAll()}};
+  el.innerHTML=`<div class="sec-h" style="margin-top:0">Konto</div><div class="card">
+    <label class="mute" for="su">Benutzername auf chess.com</label><input id="su" class="inp" value="${esc(S.user)}" autocapitalize="off" autocomplete="off">
+    <p class="mute" style="margin-top:8px">${nG} Rapid-Partien gespeichert, ${nA} ausgewertet.</p>
+    <div class="btns"><button class="btn sec" id="sl">Neue Partien laden</button></div></div>
+  <div class="sec-h">Auswertung</div><div class="card">
+    <label class="mute" for="sd">Rechentiefe</label><select id="sd" class="inp">${[[10,'Schnell'],[11,'Normal'],[13,'Gründlich (langsamer)']].map(([d,l])=>`<option value="${d}" ${d===S.depth?'selected':''}>${l}</option>`).join('')}</select>
+    <details><summary>So funktioniert die App</summary><div>Die App lädt deine Rapid-Partien über die öffentliche Schnittstelle von chess.com und wertet sie mit Stockfish direkt auf deinem Gerät aus. Abgeschlossene Monate werden nur einmal geladen. Ausgewertet werden höchstens die ${MAXAN} neuesten Partien im gewählten Zeitraum. Alle Daten bleiben in diesem Browser, Handy und Rechner haben getrennte Stände.</div></details></div>
+  <div class="sec-h">Daten löschen</div><div class="card"><div class="btns" style="margin-top:0"><button class="btn sec" id="ra">Auswertung neu rechnen</button><button class="btn sec" id="rt">Trainingsstand löschen</button><button class="btn sec" id="rx">Alles löschen</button></div></div>
+  <p class="mute" style="margin:16px 4px">Partien: chess.com. Taktikaufgaben: lichess.org, frei nutzbar. Engine: Stockfish (GPL). Figuren: cburnett. Nicht verbunden mit chess.com oder Lichess.</p>`;
+  const blank=u=>({user:u,depth:S.depth||11,days:S.days||30,monthsDone:{},games:{},an:{},pz:{},log:[],qlog:[],tlog:[],olog:[]});
+  $('#su').onchange=e=>{const v=e.target.value.trim();if(v&&v.toLowerCase()!==S.user.toLowerCase()){S=blank(v);save();resetRound();T.qc=null;T.op=null;_opCache=null;renderAll();loadGames().then(ok=>{if(ok){renderAll();analyzeLoop()}})}};
   $('#sd').onchange=e=>{S.depth=+e.target.value;save()};
   $('#sl').onclick=async()=>{if(await loadGames()){renderAll();analyzeLoop()}};
-  $('#ra').onclick=()=>{if(confirm('Alle Analysen verwerfen und neu rechnen?')){S.an={};save();resetRound();renderAll();analyzeLoop()}};
-  $('#rt').onclick=()=>{if(confirm('Trainingsfortschritt löschen?')){S.pz={};S.log=[];S.qlog=[];save();resetRound();renderAll()}};
-  $('#rx').onclick=()=>{if(confirm('Alle Daten in diesem Browser löschen?')){S={user:S.user,depth:11,days:30,monthsDone:{},games:{},an:{},pz:{},log:[],qlog:[]};save();resetRound();renderAll()}};
+  $('#ra').onclick=()=>{if(confirm('Alle Auswertungen verwerfen und neu rechnen?')){S.an={};save();resetRound();renderAll();analyzeLoop()}};
+  $('#rt').onclick=()=>{if(confirm('Trainingsstand löschen?')){S.pz={};S.log=[];S.qlog=[];S.tlog=[];S.olog=[];S.day=null;save();resetRound();renderAll()}};
+  $('#rx').onclick=()=>{if(confirm('Alle Daten in diesem Browser löschen?')){S=blank('');save();resetRound();_opCache=null;show('home')}};
 }
 
 /* ---------- Navigation ---------- */
 let view='home';
 function show(v){view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  ['home','train','set'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));renderAll();window.scrollTo(0,0)}
+  ['home','train','stats','set'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));renderAll();window.scrollTo(0,0)}
 function renderAll(fromAnalysis){
   header();
   if(view==='home')renderHome();
-  if(view==='train'&&!fromAnalysis)renderTrain();
-  if(view==='train'&&fromAnalysis&&!T.cur&&T.mode==='pz'&&!T.roundDone)renderTrain();
-  if(view==='set')renderSet();
+  if(view==='stats')renderStats();
+  if(view==='train'&&(!fromAnalysis||T.mode==='hub'||(T.mode==='pz'&&!T.cur&&!T.roundDone)))renderTrain();
+  if(view==='set'&&!fromAnalysis)renderSet();
 }
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='train'&&view==='train'){T.mode='hub';T.cur=null}show(b.dataset.v)});
 /* alte Analysen aufräumen, Speicher sparen */
 for(const id in S.an)if(S.an[id].v!==AV)delete S.an[id];
 renderAll();
